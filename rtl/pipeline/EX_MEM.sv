@@ -8,7 +8,7 @@ module ex_mem (ex_mem_if.DUT ex_mem_if);
         ex_mem_if.RS2_M <= ex_mem_if.RS2_E;
         ex_mem_if.PC_Plus_4_M <= ex_mem_if.PC_Plus_4_E;
         ex_mem_if.REG_MUX_M <= ex_mem_if.REG_MUX_E;
-        ex_mem_if.REG_MN_M <= ex_mem_if.REG_MN_E;
+        ex_mem_if.REG_EN_M <= ex_mem_if.REG_EN_E;
         ex_mem_if.WE_M <= ex_mem_if.WE_E;
         ex_mem_if.SZ_M <= ex_mem_if.SZ_E;
         ex_mem_if.NUM_BYTES_M <= ex_mem_if.NUM_BYTES_E;

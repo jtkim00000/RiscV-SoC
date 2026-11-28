@@ -21,19 +21,19 @@ interface id_ex_if (input bit clk);
     logic BR_EN_D, BR_EN_E;
     logic [2:0] MUL_SEL_D, MUL_SEL_E;
 
-    clocking id_ex_cb @(posedge clk)
+    clocking id_ex_cb @(posedge clk);
         default input #1step output #0;
         input PC_E, Instr_E, Imm_E, RS1_E, RS2_E, PC_Plus_4_E;
         input REG_MUX_E, REG_EN_E, WE_E, SZ_E, NUM_BYTES_E, JUMP_E, JALR_E, ALU_SEL_E, ALUMUX1_E, ALUMUX2_E, BR_EN_E, MUL_SEL_E;
         output FLUSH_E, PC_D, Instr_D, Imm_D, RS1_D, RS2_D, PC_Plus_4_D;
-        output REG_MUX_D, REG_EN_D, WE_D, SZ_D, NUM_BYTES_D, JUMP_D, JALR_D, ALU_SEL_D, ALUMUX1_D, ALUMUX2_D, BR_EN_D, MUL_SEL_E;
+        output REG_MUX_D, REG_EN_D, WE_D, SZ_D, NUM_BYTES_D, JUMP_D, JALR_D, ALU_SEL_D, ALUMUX1_D, ALUMUX2_D, BR_EN_D, MUL_SEL_D;
     endclocking : id_ex_cb
 
-    clocking id_ex_cbm @(posedge clk)
+    clocking id_ex_cbm @(posedge clk);
         default input #1step;
-        input FLUSH_E, PC_D, Instr_D, Imm_D, RS1_D, RS2_D,PC_Plus_4_D, PC_E, Instr_E, Imm_E, RS1_E, RS2_E, PC_Plus_4_E;
-        input REG_MUX_D, REG_EN_D, WE_D, SZ_D, NUM_BYTES_D, JUMP_D, JALR_D, ALU_SEL_D, ALUMUX1_D, ALUMUX2_D, BR_EN_D;
-        input REG_MUX_E, REG_EN_E, WE_E, SZ_E, NUM_BYTES_E, JUMP_E, JALR_E, ALU_SEL_E, ALUMUX1_E, ALUMUX2_E, BR_EN_E;
+        input FLUSH_E, PC_D, Instr_D, Imm_D, RS1_D, RS2_D, PC_Plus_4_D, PC_E, Instr_E, Imm_E, RS1_E, RS2_E, PC_Plus_4_E;
+        input REG_MUX_D, REG_EN_D, WE_D, SZ_D, NUM_BYTES_D, JUMP_D, JALR_D, ALU_SEL_D, ALUMUX1_D, ALUMUX2_D, BR_EN_D, MUL_SEL_D;
+        input REG_MUX_E, REG_EN_E, WE_E, SZ_E, NUM_BYTES_E, JUMP_E, JALR_E, ALU_SEL_E, ALUMUX1_E, ALUMUX2_E, BR_EN_E, MUL_SEL_E;
     endclocking : id_ex_cbm
 
     modport DUT (

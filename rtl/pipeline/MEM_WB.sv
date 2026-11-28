@@ -1,6 +1,6 @@
 module mem_wb (mem_wb_if.DUT mem_wb_if);
 
-    always_ff @(mem_wb_if.clk) begin
+    always_ff @(posedge mem_wb_if.clk) begin
         mem_wb_if.Instr_W <= mem_wb_if.Instr_M;
         mem_wb_if.Imm_W <= mem_wb_if.Imm_M;
         mem_wb_if.ALU_W <= mem_wb_if.ALU_M;
