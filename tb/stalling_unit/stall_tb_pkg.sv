@@ -1,19 +1,19 @@
-package imm_gen_tb_pkg;
+package stall_tb_pkg;
     timeunit 1ns; 
     timeprecision 1ps;
     
     import uvm_pkg::*;
     `include "uvm_macros.svh"
 
-    `include "imm_gen_item.svh"
-    `include "imm_gen_sequence.svh"
-    `include "imm_gen_sequencer.svh"
-    `include "imm_gen_driver.svh"
-    `include "imm_gen_monitor.svh"
-    `include "imm_gen_coverage.svh"
-    `include "imm_gen_agent.svh"
-    `include "imm_gen_scoreboard.svh"
-    `include "imm_gen_env.svh"
-    `include "imm_gen_test.svh"
+    `include "stall_item.svh"
+    `include "stall_sequence.svh"
+    `include "stall_sequencer.svh"
+    `include "stall_driver.svh"
+    `include "stall_monitor.svh"
+    `include "stall_coverage.svh"
+    `include "stall_agent.svh"
+    `include "stall_scoreboard.svh"
+    `include "stall_env.svh"
+    `include "stall_test.svh"
 
-endpackage : imm_gen_tb_pkg
+endpackage : stall_tb_pkg

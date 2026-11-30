@@ -1,18 +1,18 @@
-class imm_gen_sequence extends uvm_sequence #(imm_gen_item);
-    `uvm_object_utils(imm_gen_sequence)
+class stall_sequence extends uvm_sequence #(stall_item);
+    `uvm_object_utils(stall_sequence)
 
-    function new(string name = "imm_gen_sequence");
+    function new(string name = "stall_sequence");
         super.new(name);
     endfunction : new
 
     virtual task body();
-        req = imm_gen_item::type_id::create("req");
-        repeat (50) begin
+        req = stall_item::type_id::create("req");
+        repeat (500) begin
             start_item(req);
             if(!req.randomize())
-                `uvm_fatal("IMM_GEN_RAND", "Could not randomize this imm_gen item")
+                `uvm_fatal("STALL_RAND", "Could not randomize this stall item")
             finish_item(req);
         end
     endtask : body
 
-endclass : imm_gen_sequence
+endclass : stall_sequence

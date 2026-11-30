@@ -1,8 +1,8 @@
-class imm_gen_item extends uvm_sequence_item;
+class stall_item extends uvm_sequence_item;
     
-    rand bit [31:0] instruction;
+    rand bit [31:0] Instr_F, Instr_D;
     randc bit [6:0] opcode;
-    logic [31:0] immediate;
+    logic Instr_MUX;
 
     constraint instr_opcode_c {
         opcode inside {
@@ -19,18 +19,25 @@ class imm_gen_item extends uvm_sequence_item;
         };
     }
 
-    constraint instr_c {
-        instruction[6:0] == opcode;
+    constraint instr_register_c {
+        Instr_D[11:7] <= 5'd3;
+        Instr_F[19:15] <= 5'd3;
+        Instr_F[24:20] <= 5'd3;
     }
 
-    `uvm_object_utils_begin(imm_gen_item)
-        `uvm_field_int(instruction, UVM_ALL_ON)
+    constraint instr_c {
+        Instr_D[6:0] == opcode;
+    }
+
+    `uvm_object_utils_begin(stall_item)
+        `uvm_field_int(Instr_F, UVM_ALL_ON)
+        `uvm_field_int(Instr_D, UVM_ALL_ON)
         `uvm_field_int(opcode, UVM_ALL_ON)
-        `uvm_field_int(immediate, UVM_ALL_ON)
+        `uvm_field_int(Instr_MUX, UVM_ALL_ON)
     `uvm_object_utils_end
 
-    function new(string name = "imm_gen_item");
+    function new(string name = "stall_item");
         super.new(name);
     endfunction : new
 
-endclass : imm_gen_item
+endclass : stall_item
