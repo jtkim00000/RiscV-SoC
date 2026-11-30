@@ -1,11 +1,11 @@
 class stall_item extends uvm_sequence_item;
     
     rand bit [31:0] Instr_F, Instr_D;
-    randc bit [6:0] opcode;
+    rand bit [6:0] opcode_F, opcode_D;
     logic Instr_MUX;
 
     constraint instr_opcode_c {
-        opcode inside {
+        opcode_D inside {
             7'b0010011,
             7'b0000011,
             7'b1100111,
@@ -14,8 +14,18 @@ class stall_item extends uvm_sequence_item;
             7'b1100011,
             7'b0110111,
             7'b0010111,
-            7'b1101111,
-            7'b0000000
+            7'b1101111
+        };
+        opcode_F inside {
+            7'b0010011,
+            7'b0000011,
+            7'b1100111,
+            7'b1110011,
+            7'b0100011,
+            7'b1100011,
+            7'b0110111,
+            7'b0010111,
+            7'b1101111
         };
     }
 
@@ -26,13 +36,15 @@ class stall_item extends uvm_sequence_item;
     }
 
     constraint instr_c {
-        Instr_D[6:0] == opcode;
+        Instr_D[6:0] == opcode_D;
+        Instr_F[6:0] == opcode_F;
     }
 
     `uvm_object_utils_begin(stall_item)
         `uvm_field_int(Instr_F, UVM_ALL_ON)
         `uvm_field_int(Instr_D, UVM_ALL_ON)
-        `uvm_field_int(opcode, UVM_ALL_ON)
+        `uvm_field_int(opcode_F, UVM_ALL_ON)
+        `uvm_field_int(opcode_D, UVM_ALL_ON)
         `uvm_field_int(Instr_MUX, UVM_ALL_ON)
     `uvm_object_utils_end
 
