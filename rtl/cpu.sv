@@ -9,6 +9,15 @@ module cpu (input bit clk, input bit reset);
         module instantiations and wiring 
         connections between them. 
 
+        The cpu includes a 5-stage pipelined
+        datapath with IF/ID/EX/MEM/WB stages.
+        There is also a forwarding and stalling
+        unit added to resolve pipeline hazards.
+        Most other components and all other
+        "significant" components (excluding
+        muxes) are shared with the single cycle 
+        datapath.
+
         Datapath documentation can be found at:
         
         * RiscV-SoC/docs/cpu-datapath.pdf *
