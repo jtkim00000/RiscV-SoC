@@ -32,10 +32,10 @@ class reg_file_scoreboard extends uvm_scoreboard;
         end
 
         if(rs1_addr != 32'd0) begin
-            return registers[rs1_addr];
+            return (rs1_addr == write_addr) ? write_data : registers[rs1_addr];
         end
         else if (rs2_addr != 32'd0) begin
-            return registers[rs2_addr];
+            return (rs2_addr == write_addr) ? write_data : registers[rs2_addr];
         end
 
         return 32'd0;
