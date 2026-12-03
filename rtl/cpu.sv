@@ -16,7 +16,8 @@ module cpu (input bit clk, input bit reset);
         Most other components and all other
         "significant" components (excluding
         muxes) are shared with the single cycle 
-        datapath.
+        datapath. This code is probably hard
+        to read without documention :)
 
         Datapath documentation can be found at:
         
