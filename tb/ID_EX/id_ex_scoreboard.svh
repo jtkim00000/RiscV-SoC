@@ -130,25 +130,27 @@ class id_ex_scoreboard extends uvm_scoreboard;
             end
         end
 
-        expected_PC_E = tr.FLUSH_E ? '0 : tr.PC_D;
-        expected_Instr_E = tr.FLUSH_E ? '0 : tr.Instr_D;
-        expected_Imm_E = tr.FLUSH_E ? '0 : tr.Imm_D;
-        expected_RS1_E = tr.FLUSH_E ? '0 : tr.RS1_D;
-        expected_RS2_E = tr.FLUSH_E ? '0 : tr.RS2_D;
-        expected_PC_Plus_4_E = tr.FLUSH_E ? '0 : tr.PC_Plus_4_D;
-        expected_REG_MUX_E = tr.FLUSH_E ? '0 : tr.REG_MUX_D;
-        expected_REG_EN_E = tr.FLUSH_E ? '0 : tr.REG_EN_D;
-        expected_WE_E = tr.FLUSH_E ? '0 : tr.WE_D;
-        expected_SZ_E = tr.FLUSH_E ? '0 : tr.SZ_D;
-        expected_NUM_BYTES_E = tr.FLUSH_E ? '0 : tr.NUM_BYTES_D;
-        expected_JUMP_E = tr.FLUSH_E ? '0 : tr.JUMP_D;
-        expected_JALR_E = tr.FLUSH_E ? '0 : tr.JALR_D;
-        expected_ALU_SEL_E = tr.FLUSH_E ? '0 : tr.ALU_SEL_D;
-        expected_ALUMUX1_E = tr.FLUSH_E ? '0 : tr.ALUMUX1_D;
-        expected_ALUMUX2_E = tr.FLUSH_E ? '0 : tr.ALUMUX2_D;
-        expected_BR_EN_E = tr.FLUSH_E ? '0 : tr.BR_EN_D;
-        expected_MUL_SEL_E = tr.FLUSH_E ? '0 : tr.MUL_SEL_D;
-        expected_valid = 1;
+        if (tr.FLUSH_E || tr.enable) begin
+            expected_PC_E = tr.FLUSH_E ? '0 : tr.PC_D;
+            expected_Instr_E = tr.FLUSH_E ? '0 : tr.Instr_D;
+            expected_Imm_E = tr.FLUSH_E ? '0 : tr.Imm_D;
+            expected_RS1_E = tr.FLUSH_E ? '0 : tr.RS1_D;
+            expected_RS2_E = tr.FLUSH_E ? '0 : tr.RS2_D;
+            expected_PC_Plus_4_E = tr.FLUSH_E ? '0 : tr.PC_Plus_4_D;
+            expected_REG_MUX_E = tr.FLUSH_E ? '0 : tr.REG_MUX_D;
+            expected_REG_EN_E = tr.FLUSH_E ? '0 : tr.REG_EN_D;
+            expected_WE_E = tr.FLUSH_E ? '0 : tr.WE_D;
+            expected_SZ_E = tr.FLUSH_E ? '0 : tr.SZ_D;
+            expected_NUM_BYTES_E = tr.FLUSH_E ? '0 : tr.NUM_BYTES_D;
+            expected_JUMP_E = tr.FLUSH_E ? '0 : tr.JUMP_D;
+            expected_JALR_E = tr.FLUSH_E ? '0 : tr.JALR_D;
+            expected_ALU_SEL_E = tr.FLUSH_E ? '0 : tr.ALU_SEL_D;
+            expected_ALUMUX1_E = tr.FLUSH_E ? '0 : tr.ALUMUX1_D;
+            expected_ALUMUX2_E = tr.FLUSH_E ? '0 : tr.ALUMUX2_D;
+            expected_BR_EN_E = tr.FLUSH_E ? '0 : tr.BR_EN_D;
+            expected_MUL_SEL_E = tr.FLUSH_E ? '0 : tr.MUL_SEL_D;
+            expected_valid = 1;
+        end
     endfunction : write
 
     virtual function void report_phase(uvm_phase phase);

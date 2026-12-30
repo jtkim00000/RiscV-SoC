@@ -21,6 +21,7 @@ class ex_mem_driver extends uvm_driver #(ex_mem_item);
             seq_item_port.get_next_item(tr);
 
             @(vif.ex_mem_cb);
+            vif.ex_mem_cb.enable <= tr.enable;
             vif.ex_mem_cb.Instr_E <= tr.Instr_E;
             vif.ex_mem_cb.Imm_E <= tr.Imm_E;
             vif.ex_mem_cb.ALU_E <= tr.ALU_E;

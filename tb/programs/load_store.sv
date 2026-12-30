@@ -27,7 +27,48 @@ module LoadStore;
         expected[14] = 32'h0000FFFE;
     end
 
-    cpu test_cpu (.clk(clk), .reset(reset));
+    logic ui_clk, ddr_reset_n, init_calib_complete;
+    logic req_valid, req_ready, req_write, rsp_valid, rsp_ready, rsp_error, memory_error;
+    logic [23:0] req_word_addr;
+    logic [63:0] req_wdata, rsp_rdata;
+    logic [7:0] req_wstrb;
+
+    cpu test_cpu (
+        .clk(clk),
+        .reset(reset),
+        .ui_clk(ui_clk),
+        .ddr_reset_n(ddr_reset_n),
+        .init_calib_complete(init_calib_complete),
+        .req_valid(req_valid),
+        .req_ready(req_ready),
+        .req_write(req_write),
+        .req_word_addr(req_word_addr),
+        .req_wdata(req_wdata),
+        .req_wstrb(req_wstrb),
+        .rsp_valid(rsp_valid),
+        .rsp_ready(rsp_ready),
+        .rsp_rdata(rsp_rdata),
+        .rsp_error(rsp_error),
+        .memory_error(memory_error)
+    );
+
+    cpu_ddr_test_memory test_memory (.*);
+
+    // Initialize the four instruction banks from the original byte image.
+    logic [7:0] program_bytes [0:2047];
+    initial begin
+        foreach(program_bytes[i]) program_bytes[i] = 0;
+        $readmemh("C:/Users/jance/Documents/Github/RiscV-SoC/tb/programs/cpu_test_load_store.hex", program_bytes, 0, 91);
+        // Remain at the end while waiting for delayed DDR transactions.
+        program_bytes[92] = 8'h6f; // jal x0, 0
+        for(int i=0; i<512; i++) begin
+            test_cpu.instruction_memory.g_bank[0].ram.memory[i] = program_bytes[4*i];
+            test_cpu.instruction_memory.g_bank[1].ram.memory[i] = program_bytes[4*i+1];
+            test_cpu.instruction_memory.g_bank[2].ram.memory[i] = program_bytes[4*i+2];
+            test_cpu.instruction_memory.g_bank[3].ram.memory[i] = program_bytes[4*i+3];
+        end
+    end
+
 
     always #5 clk = ~clk;
 
@@ -43,7 +84,7 @@ module LoadStore;
 
         reset = 1'b0;
 
-        repeat(100) @(posedge clk);
+        repeat(1000) @(posedge clk);
         @(negedge clk);
 
         errors = 0;

@@ -6,7 +6,7 @@ module if_id (if_id_if.DUT if_id_if);
             if_id_if.PC_D <= 32'd0;
             if_id_if.PC_Plus_4_D <= 32'd0;
         end
-        else begin
+        else if (if_id_if.enable) begin
             if_id_if.Instr_D <= if_id_if.Instr_F;
             if_id_if.PC_D <= if_id_if.PC_F;
             if_id_if.PC_Plus_4_D <= if_id_if.PC_Plus_4_F;

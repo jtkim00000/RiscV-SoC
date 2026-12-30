@@ -12,6 +12,7 @@ module mem_wb_tb_top;
     mem_wb dut0 (mem_wb_if0.DUT);
 
     initial begin
+        mem_wb_if0.enable = 1'b1;
         mem_wb_if0.Instr_M = 0;
         mem_wb_if0.Imm_M = 0;
         mem_wb_if0.ALU_M = 0;

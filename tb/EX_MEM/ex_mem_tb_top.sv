@@ -12,6 +12,7 @@ module ex_mem_tb_top;
     ex_mem dut0 (ex_mem_if0.DUT);
 
     initial begin
+        ex_mem_if0.enable = 1'b1;
         ex_mem_if0.Instr_E = 0;
         ex_mem_if0.Imm_E = 0;
         ex_mem_if0.ALU_E = 0;

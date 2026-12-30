@@ -1,5 +1,6 @@
 interface ex_mem_if (input bit clk);
 
+    logic enable;
     logic [31:0] Instr_E, Instr_M;
     logic [31:0] Imm_E, Imm_M;
     logic [31:0] ALU_E, ALU_M;
@@ -15,6 +16,7 @@ interface ex_mem_if (input bit clk);
 
     clocking ex_mem_cb @(posedge clk);
         default input #1step output #0;
+        output enable;
         input Instr_M, Imm_M, ALU_M, MUL_M, RS2_M, PC_Plus_4_M;
         input REG_MUX_M, REG_EN_M, WE_M, SZ_M, NUM_BYTES_M;
         output Instr_E, Imm_E, ALU_E, MUL_E, RS2_E, PC_Plus_4_E;
@@ -23,6 +25,7 @@ interface ex_mem_if (input bit clk);
 
     clocking ex_mem_cbm @(posedge clk);
         default input #1step;
+        input enable;
         input Instr_E, Imm_E, ALU_E, MUL_E, RS2_E, PC_Plus_4_E;
         input REG_MUX_E, REG_EN_E, WE_E, SZ_E, NUM_BYTES_E;
         input Instr_M, Imm_M, ALU_M, MUL_M, RS2_M, PC_Plus_4_M;
@@ -30,7 +33,7 @@ interface ex_mem_if (input bit clk);
     endclocking : ex_mem_cbm
 
     modport DUT (
-        input clk, Instr_E, Imm_E, ALU_E, MUL_E, RS2_E, PC_Plus_4_E,
+        input clk, enable, Instr_E, Imm_E, ALU_E, MUL_E, RS2_E, PC_Plus_4_E,
         REG_MUX_E, REG_EN_E, WE_E, SZ_E, NUM_BYTES_E,
         output Instr_M, Imm_M, ALU_M, MUL_M, RS2_M, PC_Plus_4_M,
         REG_MUX_M, REG_EN_M, WE_M, SZ_M, NUM_BYTES_M

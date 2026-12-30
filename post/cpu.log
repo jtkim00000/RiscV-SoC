@@ -1,0 +1,7 @@
+auipc: pass
+branch: pass
+imm_op: pass
+jump: pass
+load_store: pass
+lui: pass
+reg_op: pass

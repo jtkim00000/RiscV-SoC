@@ -12,6 +12,7 @@ module id_ex_tb_top;
     id_ex dut0 (id_ex_if0.DUT);
 
     initial begin
+        id_ex_if0.enable = 1'b1;
         id_ex_if0.FLUSH_E = 1;
         id_ex_if0.PC_D = 0;
         id_ex_if0.Instr_D = 0;

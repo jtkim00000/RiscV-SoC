@@ -1,4 +1,31 @@
-UVM_INFO C:/AMDDesignTools/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+#-----------------------------------------------------------
+# xsim v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Tue Dec 29 19:34:30 2026
+# Process ID         : 37508
+# Current directory  : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/pipeline_enable_uvm/ex_mem
+# Command line       : xsim.exe -log simulate.log -mode tcl -source {xsim.dir/ex_mem_snapshot/xsim_script.tcl}
+# Log file           : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/pipeline_enable_uvm/ex_mem/simulate.log
+# Journal file       : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/pipeline_enable_uvm/ex_mem\xsim.jou
+# Running On         : Jesse-Loq
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen 7 7435HS                             
+# CPU Frequency      : 3094 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16849 MB
+# Swap memory        : 14527 MB
+# Total Virtual      : 31377 MB
+# Available Virtual  : 3895 MB
+#-----------------------------------------------------------
+source xsim.dir/ex_mem_snapshot/xsim_script.tcl
+# xsim {ex_mem_snapshot} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+UVM_INFO C:AMDDesignToÿÿÿ‚6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
 ----------------------------------------------------------------
 UVM-1.2
 (C) 2007-2014 Mentor Graphics Corporation
@@ -19,7 +46,7 @@ UVM-1.2
       (Specify +UVM_NO_RELNOTES to turn off this notice)
 
 UVM_INFO @ 0: reporter [RNTST] Running test ex_mem_test...
-UVM_INFO C:/AMDDesignTools/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
+UVM_INFO C:AMDDesignToÿÿÿ‚6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
 --------------------------------------------------------------
 Name                       Type                    Size  Value
 --------------------------------------------------------------
@@ -44,14 +71,10 @@ uvm_test_top               ex_mem_test             -     @343
       ap_imp               uvm_analysis_imp        -     @595 
 --------------------------------------------------------------
 
-UVM_INFO C:/AMDDesignTools/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
-INFO: [USF-XSim-96] XSim completed. Design snapshot 'ex_mem_tb_top_behav' loaded.
-INFO: [USF-XSim-97] XSim simulation ran for 1000ns
-launch_simulation: Time (s): cpu = 00:00:06 ; elapsed = 00:00:45 . Memory (MB): peak = 5119.395 ; gain = 0.000
-run all
-UVM_INFO C:/AMDDesignTools/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 2011000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
-UVM_INFO ../../../../../../Github/RiscV-SoC/tb/EX_MEM/ex_mem_scoreboard.svh(108) @ 2011000: uvm_test_top.m_top_env.m_scoreboard [EX_MEM_SUMMARY] Checks: 100, mismatches: 0
-UVM_INFO C:/AMDDesignTools/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 2011000: reporter [UVM/REPORT/SERVER] 
+UVM_INFO C:AMDDesignToÿÿÿ‚6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_INFO C:AMDDesignToÿÿÿ‚6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 2011000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO C:/Users/jance/Documents/Github/RiscV-SoC/tb/EX_MEM/ex_mem_scoreboard.svh(110) @ 2011000: uvm_test_top.m_top_env.m_scoreboard [EX_MEM_SUMMARY] Checks: 100, mismatches: 0
+UVM_INFO C:AMDDesignToÿÿÿ‚6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 2011000: reporter [UVM/REPORT/SERVER] 
 --- UVM Report Summary ---
 
 ** Report counts by severity
@@ -67,4 +90,6 @@ UVM_FATAL :    0
 [UVM/RELNOTES]     1
 [UVMTOP]     1
 
-$finish called at time : 2011 ns : File "C:/AMDDesignTools/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+$finish called at time : 2011 ns : File "C:\AMDDesignTools\2026.1\Vivado\data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Tue Dec 29 19:34:32 2026...

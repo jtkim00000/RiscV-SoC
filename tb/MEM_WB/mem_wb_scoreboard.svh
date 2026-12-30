@@ -70,15 +70,17 @@ class mem_wb_scoreboard extends uvm_scoreboard;
             end
         end
 
-        expected_Instr_W = tr.Instr_M;
-        expected_Imm_W = tr.Imm_M;
-        expected_ALU_W = tr.ALU_M;
-        expected_MEM_W = tr.MEM_M;
-        expected_MUL_W = tr.MUL_M;
-        expected_PC_Plus_4_W = tr.PC_Plus_4_M;
-        expected_REG_MUX_W = tr.REG_MUX_M;
-        expected_REG_EN_W = tr.REG_EN_M;
-        expected_valid = 1;
+        if (tr.enable) begin
+            expected_Instr_W = tr.Instr_M;
+            expected_Imm_W = tr.Imm_M;
+            expected_ALU_W = tr.ALU_M;
+            expected_MEM_W = tr.MEM_M;
+            expected_MUL_W = tr.MUL_M;
+            expected_PC_Plus_4_W = tr.PC_Plus_4_M;
+            expected_REG_MUX_W = tr.REG_MUX_M;
+            expected_REG_EN_W = tr.REG_EN_M;
+            expected_valid = 1;
+        end
     endfunction : write
 
     virtual function void report_phase(uvm_phase phase);

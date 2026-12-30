@@ -1,5 +1,6 @@
 class id_ex_item extends uvm_sequence_item;
 
+    rand bit enable;
     rand bit FLUSH_E;
     rand bit [31:0] PC_D;
     rand bit [31:0] Instr_D;
@@ -39,6 +40,7 @@ class id_ex_item extends uvm_sequence_item;
     logic [2:0] MUL_SEL_E;
 
     `uvm_object_utils_begin(id_ex_item)
+        `uvm_field_int(enable, UVM_ALL_ON)
         `uvm_field_int(FLUSH_E, UVM_ALL_ON)
         `uvm_field_int(PC_D, UVM_ALL_ON)
         `uvm_field_int(Instr_D, UVM_ALL_ON)

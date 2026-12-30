@@ -12,6 +12,7 @@ module pc_tb_top;
     pc dut0 (pc_if0.DUT);
 
     initial begin
+        pc_if0.enable = 1'b1;
         pc_if0.reset      = 1'b1;
         pc_if0.write_data = 32'd0;
 

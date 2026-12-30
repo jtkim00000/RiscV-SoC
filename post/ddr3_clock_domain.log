@@ -1,0 +1,200 @@
+=== CPU 10 ns, DDR 14 ns ===
+#-----------------------------------------------------------
+# xsim v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Wed Dec 30 12:42:04 2026
+# Process ID         : 25900
+# Current directory  : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/cdc_uvm_run
+# Command line       : xsim.exe -log simulate.log -mode tcl -source {xsim.dir/ddr3_clock_domain_uvm/xsim_script.tcl}
+# Log file           : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/cdc_uvm_run/simulate.log
+# Journal file       : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/cdc_uvm_run\xsim.jou
+# Running On         : Jesse-Loq
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen 7 7435HS                             
+# CPU Frequency      : 3094 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16849 MB
+# Swap memory        : 13421 MB
+# Total Virtual      : 30271 MB
+# Available Virtual  : 6543 MB
+#-----------------------------------------------------------
+source xsim.dir/ddr3_clock_domain_uvm/xsim_script.tcl
+# xsim {ddr3_clock_domain_uvm} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+CDC clocks: CPU half-period=5 ns, DDR half-period=7 ns
+UVM_INFO @ 0: reporter [RNTST] Running test ddr3_clock_domain_test...
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
+--------------------------------------------------------------------
+Name                       Type                          Size  Value
+--------------------------------------------------------------------
+uvm_test_top               ddr3_clock_domain_test        -     @347 
+  m_top_env                ddr3_clock_domain_env         -     @360 
+    m_agent                ddr3_clock_domain_agent       -     @369 
+      m_coverage           ddr3_clock_domain_coverage    -     @563 
+        analysis_imp       uvm_analysis_imp              -     @572 
+      m_driver             ddr3_clock_domain_driver      -     @525 
+        rsp_port           uvm_analysis_port             -     @544 
+        seq_item_port      uvm_seq_item_pull_port        -     @534 
+      m_monitor            ddr3_clock_domain_monitor     -     @554 
+        mon_analysis_port  uvm_analysis_port             -     @584 
+      m_sequencer          ddr3_clock_domain_sequencer   -     @388 
+        rsp_export         uvm_analysis_export           -     @397 
+        seq_item_export    uvm_seq_item_pull_imp         -     @515 
+        arbitration_queue  array                         0     -    
+        lock_queue         array                         0     -    
+        num_last_reqs      integral                      32    'd1  
+        num_last_rsps      integral                      32    'd1  
+    m_scoreboard           ddr3_clock_domain_scoreboard  -     @378 
+      ap_imp               uvm_analysis_imp              -     @600 
+--------------------------------------------------------------------
+
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 15843000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO C:/Users/jance/Documents/Github/RiscV-SoC/tb/ddr3_clock_domain/ddr3_clock_domain_scoreboard.svh(148) @ 15843000: uvm_test_top.m_top_env.m_scoreboard [CDC_SUMMARY] Checks: 87, mismatches: 0
+UVM_INFO C:/Users/jance/Documents/Github/RiscV-SoC/tb/ddr3_clock_domain/ddr3_clock_domain_scoreboard.svh(152) @ 15843000: uvm_test_top.m_top_env.m_scoreboard [CDC_ACTIVITY] Requests delivered: 26, responses delivered: 61, reset samples: 1499, reset discards: 42/49, full samples: 196/84, write-pointer wraps: 1/2
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 15843000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    7
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[CDC_ACTIVITY]     1
+[CDC_SUMMARY]     1
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+[UVMTOP]     1
+
+$finish called at time : 15843 ns : File "C:\AMDDesignTools\2026.1\Vivado\data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 12:42:07 2026...
+
+=== CPU 22 ns, DDR 6 ns ===
+#-----------------------------------------------------------
+# xsim v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Wed Dec 30 12:42:57 2026
+# Process ID         : 27316
+# Current directory  : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/cdc_uvm_run
+# Command line       : xsim.exe -log simulate_fast_ui.log -mode tcl -source {xsim.dir/ddr3_clock_domain_uvm/xsim_script.tcl}
+# Log file           : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/cdc_uvm_run/simulate_fast_ui.log
+# Journal file       : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/cdc_uvm_run\xsim.jou
+# Running On         : Jesse-Loq
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen 7 7435HS                             
+# CPU Frequency      : 3094 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16849 MB
+# Swap memory        : 13421 MB
+# Total Virtual      : 30271 MB
+# Available Virtual  : 6617 MB
+#-----------------------------------------------------------
+source xsim.dir/ddr3_clock_domain_uvm/xsim_script.tcl
+# xsim {ddr3_clock_domain_uvm} -testplusarg CPU_HALF_PERIOD_NS=11 -testplusarg DDR_HALF_PERIOD_NS=3 -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+CDC clocks: CPU half-period=11 ns, DDR half-period=3 ns
+UVM_INFO @ 0: reporter [RNTST] Running test ddr3_clock_domain_test...
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
+--------------------------------------------------------------------
+Name                       Type                          Size  Value
+--------------------------------------------------------------------
+uvm_test_top               ddr3_clock_domain_test        -     @347 
+  m_top_env                ddr3_clock_domain_env         -     @360 
+    m_agent                ddr3_clock_domain_agent       -     @369 
+      m_coverage           ddr3_clock_domain_coverage    -     @563 
+        analysis_imp       uvm_analysis_imp              -     @572 
+      m_driver             ddr3_clock_domain_driver      -     @525 
+        rsp_port           uvm_analysis_port             -     @544 
+        seq_item_port      uvm_seq_item_pull_port        -     @534 
+      m_monitor            ddr3_clock_domain_monitor     -     @554 
+        mon_analysis_port  uvm_analysis_port             -     @584 
+      m_sequencer          ddr3_clock_domain_sequencer   -     @388 
+        rsp_export         uvm_analysis_export           -     @397 
+        seq_item_export    uvm_seq_item_pull_imp         -     @515 
+        arbitration_queue  array                         0     -    
+        lock_queue         array                         0     -    
+        num_last_reqs      integral                      32    'd1  
+        num_last_rsps      integral                      32    'd1  
+    m_scoreboard           ddr3_clock_domain_scoreboard  -     @378 
+      ap_imp               uvm_analysis_imp              -     @600 
+--------------------------------------------------------------------
+
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 24127000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO C:/Users/jance/Documents/Github/RiscV-SoC/tb/ddr3_clock_domain/ddr3_clock_domain_scoreboard.svh(148) @ 24127000: uvm_test_top.m_top_env.m_scoreboard [CDC_SUMMARY] Checks: 133, mismatches: 0
+UVM_INFO C:/Users/jance/Documents/Github/RiscV-SoC/tb/ddr3_clock_domain/ddr3_clock_domain_scoreboard.svh(152) @ 24127000: uvm_test_top.m_top_env.m_scoreboard [CDC_ACTIVITY] Requests delivered: 87, responses delivered: 46, reset samples: 2938, reset discards: 19/354, full samples: 57/549, write-pointer wraps: 3/1
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 24127000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    7
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[CDC_ACTIVITY]     1
+[CDC_SUMMARY]     1
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+[UVMTOP]     1
+
+$finish called at time : 24127 ns : File "C:\AMDDesignTools\2026.1\Vivado\data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 12:42:59 2026...
+

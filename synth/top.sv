@@ -10,12 +10,33 @@ module top (
     output hdmi_clk_n,
 	output hdmi_clk_p,
 	output [2:0] hdmi_tx_n,
-	output [2:0] hdmi_tx_p
+    output [2:0] hdmi_tx_p,
+    // External DDR3 memory
+    output [12:0] ddr3_addr,
+    output [2:0] ddr3_ba,
+    output ddr3_cas_n,
+    output [0:0] ddr3_ck_n,
+    output [0:0] ddr3_ck_p,
+    output [0:0] ddr3_cke,
+    output [1:0] ddr3_dm,
+    inout [15:0] ddr3_dq,
+    inout [1:0] ddr3_dqs_n,
+    inout [1:0] ddr3_dqs_p,
+    output [0:0] ddr3_odt,
+    output ddr3_ras_n,
+    output ddr3_reset_n,
+    output ddr3_we_n
 );
 
     // ========================================
     //  CPU Clock & Reset
     // ========================================
+
+    // Share one physical input buffer/global clock across both clock IPs.
+    logic clk_input;
+    logic clk_100mhz;
+    IBUF system_clock_input (.I(clk), .O(clk_input));
+    BUFG system_clock_buffer (.I(clk_input), .O(clk_100mhz));
 
     logic cpu_clk;
     logic clock_locked;
@@ -29,7 +50,7 @@ module top (
         .cpu_clk(cpu_clk),
         .reset(1'b0),
         .locked(clock_locked),
-        .clk_in1(clk)
+        .clk_in1(clk_100mhz)
     );
 
     (* ASYNC_REG = "TRUE" *)
@@ -43,6 +64,72 @@ module top (
         else
             reset_pipe <= {reset_pipe[0], 1'b0};
     end
+
+    // ========================================
+    //  CPU & DDR3 Memory
+    // ========================================
+
+    logic memory_error;
+    logic ui_clk;
+    logic ddr_reset_n;
+    logic init_calib_complete;
+    logic req_valid, req_ready, req_write;
+    logic [23:0] req_word_addr;
+    logic [63:0] req_wdata;
+    logic [7:0] req_wstrb;
+    logic rsp_valid, rsp_ready, rsp_error;
+    logic [63:0] rsp_rdata;
+
+    cpu cpu (
+        .clk(cpu_clk),
+        .reset(reset_pipe[1]),
+        .ui_clk(ui_clk),
+        .ddr_reset_n(ddr_reset_n),
+        .init_calib_complete(init_calib_complete),
+        .req_valid(req_valid),
+        .req_ready(req_ready),
+        .req_write(req_write),
+        .req_word_addr(req_word_addr),
+        .req_wdata(req_wdata),
+        .req_wstrb(req_wstrb),
+        .rsp_valid(rsp_valid),
+        .rsp_ready(rsp_ready),
+        .rsp_rdata(rsp_rdata),
+        .rsp_error(rsp_error),
+        .memory_error(memory_error)
+    );
+
+    ddr3_subsystem_wrapper ddr3_subsystem (
+        .clk_100mhz(clk_100mhz),
+        .sys_rst(reset_request),
+        .ui_clk(ui_clk),
+        .axi_aresetn(ddr_reset_n),
+        .init_calib_complete(init_calib_complete),
+        .req_valid(req_valid),
+        .req_ready(req_ready),
+        .req_write(req_write),
+        .req_word_addr(req_word_addr),
+        .req_wdata(req_wdata),
+        .req_wstrb(req_wstrb),
+        .rsp_valid(rsp_valid),
+        .rsp_ready(rsp_ready),
+        .rsp_rdata(rsp_rdata),
+        .rsp_error(rsp_error),
+        .ddr3_addr(ddr3_addr),
+        .ddr3_ba(ddr3_ba),
+        .ddr3_cas_n(ddr3_cas_n),
+        .ddr3_ck_n(ddr3_ck_n),
+        .ddr3_ck_p(ddr3_ck_p),
+        .ddr3_cke(ddr3_cke),
+        .ddr3_dm(ddr3_dm),
+        .ddr3_dq(ddr3_dq),
+        .ddr3_dqs_n(ddr3_dqs_n),
+        .ddr3_dqs_p(ddr3_dqs_p),
+        .ddr3_odt(ddr3_odt),
+        .ddr3_ras_n(ddr3_ras_n),
+        .ddr3_reset_n(ddr3_reset_n),
+        .ddr3_we_n(ddr3_we_n)
+    );
 
     // ========================================
     //  Seven Segment Display Clock Counter

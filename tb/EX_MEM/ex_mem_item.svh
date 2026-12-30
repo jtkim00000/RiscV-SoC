@@ -1,5 +1,6 @@
 class ex_mem_item extends uvm_sequence_item;
 
+    rand bit enable;
     rand bit [31:0] Instr_E;
     rand bit [31:0] Imm_E;
     rand bit [31:0] ALU_E;
@@ -24,6 +25,7 @@ class ex_mem_item extends uvm_sequence_item;
     logic [1:0] NUM_BYTES_M;
 
     `uvm_object_utils_begin(ex_mem_item)
+        `uvm_field_int(enable, UVM_ALL_ON)
         `uvm_field_int(Instr_E, UVM_ALL_ON)
         `uvm_field_int(Imm_E, UVM_ALL_ON)
         `uvm_field_int(ALU_E, UVM_ALL_ON)

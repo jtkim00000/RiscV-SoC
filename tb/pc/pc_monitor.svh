@@ -29,6 +29,7 @@ class pc_monitor extends uvm_monitor;
             @(vif.pc_cbm);
 
             tr = pc_item::type_id::create("tr", this);
+            tr.enable = vif.pc_cbm.enable;
 
             tr.write_data = vif.pc_cbm.write_data;
             tr.read_data = vif.pc_cbm.read_data;

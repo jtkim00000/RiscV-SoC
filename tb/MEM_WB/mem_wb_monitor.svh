@@ -29,6 +29,7 @@ class mem_wb_monitor extends uvm_monitor;
             @(vif.mem_wb_cbm);
 
             tr = mem_wb_item::type_id::create("tr", this);
+            tr.enable = vif.mem_wb_cbm.enable;
 
             tr.Instr_M = vif.mem_wb_cbm.Instr_M;
             tr.Imm_M = vif.mem_wb_cbm.Imm_M;

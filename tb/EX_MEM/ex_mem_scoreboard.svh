@@ -88,18 +88,20 @@ class ex_mem_scoreboard extends uvm_scoreboard;
             end
         end
 
-        expected_Instr_M = tr.Instr_E;
-        expected_Imm_M = tr.Imm_E;
-        expected_ALU_M = tr.ALU_E;
-        expected_MUL_M = tr.MUL_E;
-        expected_RS2_M = tr.RS2_E;
-        expected_PC_Plus_4_M = tr.PC_Plus_4_E;
-        expected_REG_MUX_M = tr.REG_MUX_E;
-        expected_REG_EN_M = tr.REG_EN_E;
-        expected_WE_M = tr.WE_E;
-        expected_SZ_M = tr.SZ_E;
-        expected_NUM_BYTES_M = tr.NUM_BYTES_E;
-        expected_valid = 1;
+        if (tr.enable) begin
+            expected_Instr_M = tr.Instr_E;
+            expected_Imm_M = tr.Imm_E;
+            expected_ALU_M = tr.ALU_E;
+            expected_MUL_M = tr.MUL_E;
+            expected_RS2_M = tr.RS2_E;
+            expected_PC_Plus_4_M = tr.PC_Plus_4_E;
+            expected_REG_MUX_M = tr.REG_MUX_E;
+            expected_REG_EN_M = tr.REG_EN_E;
+            expected_WE_M = tr.WE_E;
+            expected_SZ_M = tr.SZ_E;
+            expected_NUM_BYTES_M = tr.NUM_BYTES_E;
+            expected_valid = 1;
+        end
     endfunction : write
 
     virtual function void report_phase(uvm_phase phase);

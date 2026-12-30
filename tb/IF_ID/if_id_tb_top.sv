@@ -12,6 +12,7 @@ module if_id_tb_top;
     if_id dut0 (if_id_if0.DUT);
 
     initial begin
+        if_id_if0.enable = 1'b1;
         if_id_if0.FLUSH_E     = 1'b1;
         if_id_if0.Instr_F = 32'd0;
         if_id_if0.PC_F = 32'd0;

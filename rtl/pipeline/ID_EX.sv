@@ -21,7 +21,7 @@ module id_ex (id_ex_if.DUT id_ex_if);
             id_ex_if.BR_EN_E <= 1'b0;
             id_ex_if.MUL_SEL_E <= 3'd0;
         end
-        else begin
+        else if (id_ex_if.enable) begin
             id_ex_if.PC_E <= id_ex_if.PC_D;
             id_ex_if.Instr_E <= id_ex_if.Instr_D;
             id_ex_if.Imm_E <= id_ex_if.Imm_D;

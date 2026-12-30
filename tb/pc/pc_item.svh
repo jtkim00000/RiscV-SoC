@@ -1,5 +1,6 @@
 class pc_item extends uvm_sequence_item;
 
+    rand bit enable;
     rand bit reset;
     rand bit [31:0] write_data;
     logic [31:0] read_data;
@@ -9,6 +10,7 @@ class pc_item extends uvm_sequence_item;
     }
 
     `uvm_object_utils_begin(pc_item)
+        `uvm_field_int(enable, UVM_ALL_ON)
         `uvm_field_int(reset, UVM_ALL_ON)
         `uvm_field_int(write_data, UVM_ALL_ON)
         `uvm_field_int(read_data, UVM_ALL_ON)

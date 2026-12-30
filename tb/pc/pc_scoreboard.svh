@@ -27,8 +27,10 @@ class pc_scoreboard extends uvm_scoreboard;
             end
         end
 
-        expected_data = tr.reset ? 32'd0 : tr.write_data;
-        expected_valid = 1;
+        if (tr.reset || tr.enable) begin
+            expected_data = tr.reset ? 32'd0 : tr.write_data;
+            expected_valid = 1;
+        end
     endfunction : write
 
     virtual function void report_phase(uvm_phase phase);

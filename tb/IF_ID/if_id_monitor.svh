@@ -29,6 +29,7 @@ class if_id_monitor extends uvm_monitor;
             @(vif.if_id_cbm);
 
             tr = if_id_item::type_id::create("tr", this);
+            tr.enable = vif.if_id_cbm.enable;
 
             tr.FLUSH_E = vif.if_id_cbm.FLUSH_E;
             tr.Instr_F = vif.if_id_cbm.Instr_F;

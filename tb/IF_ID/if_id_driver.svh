@@ -21,6 +21,7 @@ class if_id_driver extends uvm_driver #(if_id_item);
             seq_item_port.get_next_item(tr);
 
             @(vif.if_id_cb);
+            vif.if_id_cb.enable <= tr.enable;
             vif.if_id_cb.FLUSH_E <= tr.FLUSH_E;
             vif.if_id_cb.Instr_F <= tr.Instr_F;
             vif.if_id_cb.PC_F <= tr.PC_F;

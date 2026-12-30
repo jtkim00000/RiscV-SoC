@@ -20,26 +20,31 @@ class if_id_scoreboard extends uvm_scoreboard;
     endfunction : build_phase
 
     virtual function void write(if_id_item tr);
-        ++check_count;
+        if (expected_valid) begin
+            ++check_count;
 
-        if (tr.Instr_D !== expected_Instr_D) begin
-            ++mismatch_count;
-            `uvm_error("IF_ID_MISMATCH", $sformatf("Expected Instr_D=%08h, got %08h", expected_Instr_D, tr.Instr_D))
+            if (tr.Instr_D !== expected_Instr_D) begin
+                ++mismatch_count;
+                `uvm_error("IF_ID_MISMATCH", $sformatf("Expected Instr_D=%08h, got %08h", expected_Instr_D, tr.Instr_D))
+            end
+
+            if (tr.PC_D !== expected_PC_D) begin
+                ++mismatch_count;
+                `uvm_error("IF_ID_MISMATCH", $sformatf("Expected PC_D=%08h, got %08h", expected_PC_D, tr.PC_D))
+            end
+
+            if (tr.PC_Plus_4_D !== expected_PC_Plus_4_D) begin
+                ++mismatch_count;
+                `uvm_error("IF_ID_MISMATCH", $sformatf("Expected PC_Plus_4_D=%08h, got %08h", expected_PC_Plus_4_D, tr.PC_Plus_4_D))
+            end
         end
 
-        if (tr.PC_D !== expected_PC_D) begin
-            ++mismatch_count;
-            `uvm_error("IF_ID_MISMATCH", $sformatf("Expected PC_D=%08h, got %08h", expected_PC_D, tr.PC_D))
+        if (tr.FLUSH_E || tr.enable) begin
+            expected_Instr_D = tr.FLUSH_E ? 32'd0 : tr.Instr_F;
+            expected_PC_D = tr.FLUSH_E ? 32'd0 : tr.PC_F;
+            expected_PC_Plus_4_D = tr.FLUSH_E ? 32'd0 : tr.PC_Plus_4_F;
+            expected_valid = 1;
         end
-
-        if (tr.PC_Plus_4_D !== expected_PC_Plus_4_D) begin
-            ++mismatch_count;
-            `uvm_error("IF_ID_MISMATCH", $sformatf("Expected PC_Plus_4_D=%08h, got %08h", expected_PC_Plus_4_D, tr.PC_Plus_4_D))
-        end
-
-        expected_Instr_D = tr.FLUSH_E ? 32'd0 : tr.Instr_F;
-        expected_PC_D = tr.FLUSH_E ? 32'd0 : tr.PC_F;
-        expected_PC_Plus_4_D = tr.FLUSH_E ? 32'd0 : tr.PC_Plus_4_F;
     endfunction : write
 
     virtual function void report_phase(uvm_phase phase);
