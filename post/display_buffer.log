@@ -1,0 +1,217 @@
+=== DDR UI faster than pixel clock ===
+#-----------------------------------------------------------
+# xsim v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Wed Dec 30 17:11:25 2026
+# Process ID         : 20304
+# Current directory  : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/display_buffer_uvm_run
+# Command line       : xsim.exe -log simulate_normal.log -mode tcl -source {xsim.dir/display_buffer_uvm/xsim_script.tcl}
+# Log file           : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/display_buffer_uvm_run/simulate_normal.log
+# Journal file       : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/display_buffer_uvm_run\xsim.jou
+# Running On         : Jesse-Loq
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen 7 7435HS                             
+# CPU Frequency      : 3094 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16849 MB
+# Swap memory        : 13421 MB
+# Total Virtual      : 30271 MB
+# Available Virtual  : 5028 MB
+#-----------------------------------------------------------
+source xsim.dir/display_buffer_uvm/xsim_script.tcl
+# xsim {display_buffer_uvm} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+Buffer clocks: UI half-period=3 ns, pixel half-period=20 ns
+UVM_INFO @ 0: reporter [RNTST] Running test display_buffer_test...
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
+-----------------------------------------------------------------
+Name                       Type                       Size  Value
+-----------------------------------------------------------------
+uvm_test_top               display_buffer_test        -     @343 
+  m_top_env                display_buffer_env         -     @356 
+    m_agent                display_buffer_agent       -     @365 
+      m_coverage           display_buffer_coverage    -     @559 
+        analysis_imp       uvm_analysis_imp           -     @568 
+      m_driver             display_buffer_driver      -     @521 
+        rsp_port           uvm_analysis_port          -     @540 
+        seq_item_port      uvm_seq_item_pull_port     -     @530 
+      m_monitor            display_buffer_monitor     -     @550 
+        mon_analysis_port  uvm_analysis_port          -     @579 
+      m_sequencer          display_buffer_sequencer   -     @384 
+        rsp_export         uvm_analysis_export        -     @393 
+        seq_item_export    uvm_seq_item_pull_imp      -     @511 
+        arbitration_queue  array                      0     -    
+        lock_queue         array                      0     -    
+        num_last_reqs      integral                   32    'd1  
+        num_last_rsps      integral                   32    'd1  
+    m_scoreboard           display_buffer_scoreboard  -     @374 
+      ap_imp               uvm_analysis_imp           -     @595 
+-----------------------------------------------------------------
+
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 60540000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO C:/Users/jance/Documents/Github/RiscV-SoC/tb/display_buffer/display_buffer_scoreboard.svh(59) @ 60540000: uvm_test_top.m_top_env.m_scoreboard [DISPLAY_BUFFER_SUMMARY] Checks: 1514, mismatches: 0
+UVM_INFO C:/Users/jance/Documents/Github/RiscV-SoC/tb/display_buffer/display_buffer_scoreboard.svh(62) @ 60540000: uvm_test_top.m_top_env.m_scoreboard [DISPLAY_BUFFER_ACTIVITY] Writes: 388, reads: 386, hold cycles: 1128, known-data checks: 1256; all 128 bank/column locations written and read: 1
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 60540000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    7
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[DISPLAY_BUFFER_ACTIVITY]     1
+[DISPLAY_BUFFER_SUMMARY]     1
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+[UVMTOP]     1
+
+$finish called at time : 60540 ns : File "C:\AMDDesignTools\2026.1\Vivado\data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 17:11:31 2026...
+
+=== Pixel clock faster than DDR UI ===
+#-----------------------------------------------------------
+# xsim v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Wed Dec 30 17:11:32 2026
+# Process ID         : 40504
+# Current directory  : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/display_buffer_uvm_run
+# Command line       : xsim.exe -log simulate_fast_pixel.log -mode tcl -source {xsim.dir/display_buffer_uvm/xsim_script.tcl}
+# Log file           : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/display_buffer_uvm_run/simulate_fast_pixel.log
+# Journal file       : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/display_buffer_uvm_run\xsim.jou
+# Running On         : Jesse-Loq
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen 7 7435HS                             
+# CPU Frequency      : 3094 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16849 MB
+# Swap memory        : 13421 MB
+# Total Virtual      : 30271 MB
+# Available Virtual  : 5033 MB
+#-----------------------------------------------------------
+source xsim.dir/display_buffer_uvm/xsim_script.tcl
+# xsim {display_buffer_uvm} -testplusarg UI_HALF_PERIOD_NS=13 -testplusarg PIXEL_HALF_PERIOD_NS=5 -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+Buffer clocks: UI half-period=13 ns, pixel half-period=5 ns
+UVM_INFO @ 0: reporter [RNTST] Running test display_buffer_test...
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
+-----------------------------------------------------------------
+Name                       Type                       Size  Value
+-----------------------------------------------------------------
+uvm_test_top               display_buffer_test        -     @343 
+  m_top_env                display_buffer_env         -     @356 
+    m_agent                display_buffer_agent       -     @365 
+      m_coverage           display_buffer_coverage    -     @559 
+        analysis_imp       uvm_analysis_imp           -     @568 
+      m_driver             display_buffer_driver      -     @521 
+        rsp_port           uvm_analysis_port          -     @540 
+        seq_item_port      uvm_seq_item_pull_port     -     @530 
+      m_monitor            display_buffer_monitor     -     @550 
+        mon_analysis_port  uvm_analysis_port          -     @579 
+      m_sequencer          display_buffer_sequencer   -     @384 
+        rsp_export         uvm_analysis_export        -     @393 
+        seq_item_export    uvm_seq_item_pull_imp      -     @511 
+        arbitration_queue  array                      0     -    
+        lock_queue         array                      0     -    
+        num_last_reqs      integral                   32    'd1  
+        num_last_rsps      integral                   32    'd1  
+    m_scoreboard           display_buffer_scoreboard  -     @374 
+      ap_imp               uvm_analysis_imp           -     @595 
+-----------------------------------------------------------------
+
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 39315000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO C:/Users/jance/Documents/Github/RiscV-SoC/tb/display_buffer/display_buffer_scoreboard.svh(59) @ 39315000: uvm_test_top.m_top_env.m_scoreboard [DISPLAY_BUFFER_SUMMARY] Checks: 3932, mismatches: 0
+UVM_INFO C:/Users/jance/Documents/Github/RiscV-SoC/tb/display_buffer/display_buffer_scoreboard.svh(62) @ 39315000: uvm_test_top.m_top_env.m_scoreboard [DISPLAY_BUFFER_ACTIVITY] Writes: 388, reads: 386, hold cycles: 3546, known-data checks: 3266; all 128 bank/column locations written and read: 1
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 39315000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    7
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[DISPLAY_BUFFER_ACTIVITY]     1
+[DISPLAY_BUFFER_SUMMARY]     1
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+[UVMTOP]     1
+
+$finish called at time : 39315 ns : File "C:\AMDDesignTools\2026.1\Vivado\data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 17:11:34 2026...
+
+
+=== BRAM inference ===
+PASS: NX=64; RAMB18=1; RAMB36=0
+PASS: NX=640; RAMB18=0; RAMB36=2
+
+=== Vivado project verification ===
+PASS: moved video sources repaired, pixel_mapper and display_buffer UVM filesets registered; top elaborated
+sources_1: C:/Users/jance/Documents/Github/RiscV-SoC/synth/vga_hdmi/horizontal_counter.sv -> C:/Users/jance/Documents/Github/RiscV-SoC/rtl/vga_hdmi/horizontal_counter.sv
+sources_1: C:/Users/jance/Documents/Github/RiscV-SoC/synth/vga_hdmi/pixel_mapper.sv -> C:/Users/jance/Documents/Github/RiscV-SoC/rtl/vga_hdmi/pixel_mapper.sv
+sources_1: C:/Users/jance/Documents/Github/RiscV-SoC/synth/vga_hdmi/vertical_counter.sv -> C:/Users/jance/Documents/Github/RiscV-SoC/rtl/vga_hdmi/vertical_counter.sv
+sources_1: C:/Users/jance/Documents/Github/RiscV-SoC/synth/vga_hdmi/vga_sync.sv -> C:/Users/jance/Documents/Github/RiscV-SoC/rtl/vga_hdmi/vga_sync.sv
+sources_1: C:/Users/jance/Documents/Github/RiscV-SoC/synth/vga_hdmi/vga_wrapper.sv -> C:/Users/jance/Documents/Github/RiscV-SoC/rtl/vga_hdmi/vga_wrapper.sv
+sources_1: C:/Users/jance/Documents/Github/RiscV-SoC/interfaces/video/vga_wrapper_if.sv -> C:/Users/jance/Documents/Github/RiscV-SoC/interfaces/vga_hdmi/vga_wrapper_if.sv
+pixel_mapper: C:/Users/jance/Documents/Github/RiscV-SoC/synth/vga_hdmi/pixel_mapper.sv -> C:/Users/jance/Documents/Github/RiscV-SoC/rtl/vga_hdmi/pixel_mapper.sv
+pixel_mapper: C:/Users/jance/Documents/Github/RiscV-SoC/interfaces/video/pixel_mapper_if.sv -> C:/Users/jance/Documents/Github/RiscV-SoC/interfaces/vga_hdmi/pixel_mapper_if.sv
+188 Infos, 178 Warnings, 0 Critical Warnings and 0 Errors encountered. synth_design completed successfully 
+

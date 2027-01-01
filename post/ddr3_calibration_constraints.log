@@ -1,0 +1,4 @@
+PASS: calibration snapshot constraint uses 39 source register clock pins and 39 destination data pins.
+PASS: all 39 snapshot paths retain the 10 ns max-delay requirement.
+PASS: no Constraints 18-515 path-segmentation warnings during checkpoint validation.
+Validation used the existing synthesized checkpoint; no synthesis, implementation, or bitstream generation launched.

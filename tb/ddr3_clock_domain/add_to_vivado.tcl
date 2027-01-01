@@ -9,8 +9,16 @@ set cdc_interface [file join $cdc_repo interfaces DDR3 ddr3_clock_domain_if.sv]
 if {![llength [get_files -quiet -of_objects [get_filesets sources_1] $cdc_interface]]} {
     add_files -norecurse -fileset sources_1 $cdc_interface
 }
+foreach rel {interfaces/general/async_fifo_if.sv rtl/general/async_fifo.sv} {
+    set f [file join $cdc_repo $rel]
+    if {![llength [get_files -quiet -of_objects [get_filesets sources_1] $f]]} {
+        add_files -norecurse -fileset sources_1 $f
+    }
+}
 update_compile_order -fileset sources_1
 set cdc_files [concat \
+    [list [file join $cdc_repo interfaces general async_fifo_if.sv]] \
+    [list [file join $cdc_repo rtl general async_fifo.sv]] \
     [list [file join $cdc_repo interfaces DDR3 ddr3_clock_domain_if.sv]] \
     [list [file join $cdc_repo rtl DDR3 ddr3_clock_domain.sv]] \
     [glob -directory $cdc_tb_dir *.sv *.svh]]

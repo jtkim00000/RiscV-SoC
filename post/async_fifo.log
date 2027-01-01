@@ -1,0 +1,300 @@
+=== DATA_WIDTH=1 ADDR_WIDTH=1 WRITE_HALF=5 READ_HALF=7 ===
+#-----------------------------------------------------------
+# xsim v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Thu Dec 31 13:13:49 2026
+# Process ID         : 21420
+# Current directory  : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/async_fifo_run/w1_a1
+# Command line       : xsim.exe -log simulate.log -mode tcl -source {xsim.dir/fifo_uvm/xsim_script.tcl}
+# Log file           : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/async_fifo_run/w1_a1/simulate.log
+# Journal file       : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/async_fifo_run/w1_a1\xsim.jou
+# Running On         : Jesse-Loq
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen 7 7435HS                             
+# CPU Frequency      : 3094 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16849 MB
+# Swap memory        : 13421 MB
+# Total Virtual      : 30271 MB
+# Available Virtual  : 3606 MB
+#-----------------------------------------------------------
+source xsim.dir/fifo_uvm/xsim_script.tcl
+# xsim {fifo_uvm} -testplusarg WRITE_HALF=5 -testplusarg READ_HALF=7 -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+FIFO clocks: write half=5 ns, read half=7 ns
+UVM_INFO @ 0: reporter [RNTST] Running test async_fifo_test...
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
+--------------------------------------------------------------
+Name                       Type                    Size  Value
+--------------------------------------------------------------
+uvm_test_top               async_fifo_test         -     @347 
+  m_top_env                async_fifo_env          -     @360 
+    m_agent                async_fifo_agent        -     @369 
+      m_coverage           async_fifo_coverage     -     @563 
+        analysis_imp       uvm_analysis_imp        -     @572 
+      m_driver             async_fifo_driver       -     @525 
+        rsp_port           uvm_analysis_port       -     @544 
+        seq_item_port      uvm_seq_item_pull_port  -     @534 
+      m_monitor            async_fifo_monitor      -     @554 
+        mon_analysis_port  uvm_analysis_port       -     @584 
+      m_sequencer          async_fifo_sequencer    -     @388 
+        rsp_export         uvm_analysis_export     -     @397 
+        seq_item_export    uvm_seq_item_pull_imp   -     @515 
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+    m_scoreboard           async_fifo_scoreboard   -     @378 
+      ap_imp               uvm_analysis_imp        -     @600 
+--------------------------------------------------------------
+
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 25475000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO C:/Users/jance/Documents/Github/RiscV-SoC/tb/async_fifo/async_fifo_scoreboard.svh(53) @ 25475000: uvm_test_top.m_top_env.m_scoreboard [FIFO_SUMMARY] Checks: 7691, mismatches: 0
+UVM_INFO C:/Users/jance/Documents/Github/RiscV-SoC/tb/async_fifo/async_fifo_scoreboard.svh(54) @ 25475000: uvm_test_top.m_top_env.m_scoreboard [FIFO_ACTIVITY] Width: 1, depth: 2, writes: 410, reads: 382, reset discards: 28, full samples: 979, empty samples: 357, reset samples: 127
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 25475000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    7
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[FIFO_ACTIVITY]     1
+[FIFO_SUMMARY]     1
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+[UVMTOP]     1
+
+$finish called at time : 25475 ns : File "C:\AMDDesignTools\2026.1\Vivado\data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Thu Dec 31 13:13:51 2026...
+
+=== DATA_WIDTH=7 ADDR_WIDTH=1 WRITE_HALF=7 READ_HALF=5 ===
+#-----------------------------------------------------------
+# xsim v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Thu Dec 31 13:14:29 2026
+# Process ID         : 39240
+# Current directory  : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/async_fifo_run/w7_a1
+# Command line       : xsim.exe -log simulate.log -mode tcl -source {xsim.dir/fifo_uvm/xsim_script.tcl}
+# Log file           : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/async_fifo_run/w7_a1/simulate.log
+# Journal file       : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/async_fifo_run/w7_a1\xsim.jou
+# Running On         : Jesse-Loq
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen 7 7435HS                             
+# CPU Frequency      : 3094 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16849 MB
+# Swap memory        : 13421 MB
+# Total Virtual      : 30271 MB
+# Available Virtual  : 4293 MB
+#-----------------------------------------------------------
+source xsim.dir/fifo_uvm/xsim_script.tcl
+# xsim {fifo_uvm} -testplusarg WRITE_HALF=7 -testplusarg READ_HALF=5 -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+FIFO clocks: write half=7 ns, read half=5 ns
+UVM_INFO @ 0: reporter [RNTST] Running test async_fifo_test...
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
+--------------------------------------------------------------
+Name                       Type                    Size  Value
+--------------------------------------------------------------
+uvm_test_top               async_fifo_test         -     @347 
+  m_top_env                async_fifo_env          -     @360 
+    m_agent                async_fifo_agent        -     @369 
+      m_coverage           async_fifo_coverage     -     @563 
+        analysis_imp       uvm_analysis_imp        -     @572 
+      m_driver             async_fifo_driver       -     @525 
+        rsp_port           uvm_analysis_port       -     @544 
+        seq_item_port      uvm_seq_item_pull_port  -     @534 
+      m_monitor            async_fifo_monitor      -     @554 
+        mon_analysis_port  uvm_analysis_port       -     @584 
+      m_sequencer          async_fifo_sequencer    -     @388 
+        rsp_export         uvm_analysis_export     -     @397 
+        seq_item_export    uvm_seq_item_pull_imp   -     @515 
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+    m_scoreboard           async_fifo_scoreboard   -     @378 
+      ap_imp               uvm_analysis_imp        -     @600 
+--------------------------------------------------------------
+
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 25485000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO C:/Users/jance/Documents/Github/RiscV-SoC/tb/async_fifo/async_fifo_scoreboard.svh(53) @ 25485000: uvm_test_top.m_top_env.m_scoreboard [FIFO_SUMMARY] Checks: 8644, mismatches: 0
+UVM_INFO C:/Users/jance/Documents/Github/RiscV-SoC/tb/async_fifo/async_fifo_scoreboard.svh(54) @ 25485000: uvm_test_top.m_top_env.m_scoreboard [FIFO_ACTIVITY] Width: 7, depth: 2, writes: 404, reads: 380, reset discards: 24, full samples: 470, empty samples: 822, reset samples: 128
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 25485000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    7
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[FIFO_ACTIVITY]     1
+[FIFO_SUMMARY]     1
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+[UVMTOP]     1
+
+$finish called at time : 25485 ns : File "C:\AMDDesignTools\2026.1\Vivado\data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Thu Dec 31 13:14:32 2026...
+
+=== DATA_WIDTH=97 ADDR_WIDTH=4 WRITE_HALF=5 READ_HALF=5 ===
+#-----------------------------------------------------------
+# xsim v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Thu Dec 31 13:15:09 2026
+# Process ID         : 16264
+# Current directory  : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/async_fifo_run/w97_a4
+# Command line       : xsim.exe -log simulate.log -mode tcl -source {xsim.dir/fifo_uvm/xsim_script.tcl}
+# Log file           : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/async_fifo_run/w97_a4/simulate.log
+# Journal file       : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/async_fifo_run/w97_a4\xsim.jou
+# Running On         : Jesse-Loq
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen 7 7435HS                             
+# CPU Frequency      : 3094 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16849 MB
+# Swap memory        : 13421 MB
+# Total Virtual      : 30271 MB
+# Available Virtual  : 3511 MB
+#-----------------------------------------------------------
+source xsim.dir/fifo_uvm/xsim_script.tcl
+# xsim {fifo_uvm} -testplusarg WRITE_HALF=5 -testplusarg READ_HALF=5 -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+FIFO clocks: write half=5 ns, read half=5 ns
+UVM_INFO @ 0: reporter [RNTST] Running test async_fifo_test...
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
+--------------------------------------------------------------
+Name                       Type                    Size  Value
+--------------------------------------------------------------
+uvm_test_top               async_fifo_test         -     @347 
+  m_top_env                async_fifo_env          -     @360 
+    m_agent                async_fifo_agent        -     @369 
+      m_coverage           async_fifo_coverage     -     @563 
+        analysis_imp       uvm_analysis_imp        -     @572 
+      m_driver             async_fifo_driver       -     @525 
+        rsp_port           uvm_analysis_port       -     @544 
+        seq_item_port      uvm_seq_item_pull_port  -     @534 
+      m_monitor            async_fifo_monitor      -     @554 
+        mon_analysis_port  uvm_analysis_port       -     @584 
+      m_sequencer          async_fifo_sequencer    -     @388 
+        rsp_export         uvm_analysis_export     -     @397 
+        seq_item_export    uvm_seq_item_pull_imp   -     @515 
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+    m_scoreboard           async_fifo_scoreboard   -     @378 
+      ap_imp               uvm_analysis_imp        -     @600 
+--------------------------------------------------------------
+
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 19425000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO C:/Users/jance/Documents/Github/RiscV-SoC/tb/async_fifo/async_fifo_scoreboard.svh(53) @ 19425000: uvm_test_top.m_top_env.m_scoreboard [FIFO_SUMMARY] Checks: 8755, mismatches: 0
+UVM_INFO C:/Users/jance/Documents/Github/RiscV-SoC/tb/async_fifo/async_fifo_scoreboard.svh(54) @ 19425000: uvm_test_top.m_top_env.m_scoreboard [FIFO_ACTIVITY] Width: 97, depth: 16, writes: 1005, reads: 893, reset discards: 112, full samples: 156, empty samples: 303, reset samples: 106
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 19425000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    7
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[FIFO_ACTIVITY]     1
+[FIFO_SUMMARY]     1
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+[UVMTOP]     1
+
+$finish called at time : 19425 ns : File "C:\AMDDesignTools\2026.1\Vivado\data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Thu Dec 31 13:15:12 2026...
+

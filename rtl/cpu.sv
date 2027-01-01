@@ -1,4 +1,9 @@
-module cpu (
+module cpu #(
+    parameter string INIT_FILE0 = "",
+    parameter string INIT_FILE1 = "",
+    parameter string INIT_FILE2 = "",
+    parameter string INIT_FILE3 = ""
+) (
     input bit clk,
     input bit reset,
     // DDR3 wrapper interface (ui_clk domain)
@@ -178,7 +183,12 @@ module cpu (
 
     pc program_counter (program_counter_if.DUT);
     
-    sram instruction_memory (instruction_memory_if.DUT);
+    sram #(
+        .INIT_FILE0(INIT_FILE0),
+        .INIT_FILE1(INIT_FILE1),
+        .INIT_FILE2(INIT_FILE2),
+        .INIT_FILE3(INIT_FILE3)
+    ) instruction_memory (instruction_memory_if.DUT);
 
     mux instr_mux (instr_mux_if.DUT);
 

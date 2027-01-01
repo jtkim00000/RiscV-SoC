@@ -1,0 +1,20 @@
+PROJECT: sv-cpu
+BD mode: None
+C_NUM_OF_PROBES: 5
+C_PROBE0_WIDTH: 16
+C_PROBE1_WIDTH: 32
+C_PROBE2_WIDTH: 7
+C_PROBE3_WIDTH: 16
+C_PROBE4_WIDTH: 1
+C_DATA_DEPTH: 1024
+C_INPUT_PIPE_STAGES: 1
+Debug monitor: C:/Users/jance/Documents/Github/RiscV-SoC/rtl/DDR3/ddr3_calibration_monitor.sv
+Debug constraints: C:/Users/jance/Documents/Github/RiscV-SoC/ip/DDR3/ddr_calibration_debug.xdc
+Post-bitstream hook: C:/Users/jance/Documents/Github/RiscV-SoC/ip/DDR3/write_calibration_probes.tcl
+No synthesis, implementation, or bitstream generation launched.
+
+PASS: 32 calibration flag identifiers and seven-bit state found in generated MIG RTL.
+PASS: calibration monitor simulation: coherent payload, stopped UI clock, independent status, reset recovery.
+PASS: checkerboard CPU/display behavioral regression.
+PASS: integrated display behavioral regression (contention, deadlines, RGB alignment, underflow, reset).
+Not run: post-change synthesis elaboration, implementation, timing, bitstream generation, or hardware capture.

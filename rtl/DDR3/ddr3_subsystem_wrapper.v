@@ -2,7 +2,7 @@
 //Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-//Date        : Tue Dec 29 20:07:21 2026
+//Date        : Thu Dec 31 16:54:31 2026
 //Host        : Jesse-Loq running 64-bit major release  (build 9200)
 //Command     : generate_target ddr3_subsystem_wrapper.bd
 //Design      : ddr3_subsystem_wrapper
@@ -27,6 +27,8 @@ module ddr3_subsystem_wrapper
     ddr3_ras_n,
     ddr3_reset_n,
     ddr3_we_n,
+    ddr_sys_clk_n,
+    ddr_sys_clk_p,
     init_calib_complete,
     req_ready,
     req_valid,
@@ -56,6 +58,8 @@ module ddr3_subsystem_wrapper
   output ddr3_ras_n;
   output ddr3_reset_n;
   output ddr3_we_n;
+  input ddr_sys_clk_n;
+  input ddr_sys_clk_p;
   output init_calib_complete;
   output req_ready;
   input req_valid;
@@ -86,6 +90,8 @@ module ddr3_subsystem_wrapper
   wire ddr3_ras_n;
   wire ddr3_reset_n;
   wire ddr3_we_n;
+  wire ddr_sys_clk_n;
+  wire ddr_sys_clk_p;
   wire init_calib_complete;
   wire req_ready;
   wire req_valid;
@@ -117,6 +123,8 @@ module ddr3_subsystem_wrapper
         .ddr3_ras_n(ddr3_ras_n),
         .ddr3_reset_n(ddr3_reset_n),
         .ddr3_we_n(ddr3_we_n),
+        .ddr_sys_clk_n(ddr_sys_clk_n),
+        .ddr_sys_clk_p(ddr_sys_clk_p),
         .init_calib_complete(init_calib_complete),
         .req_ready(req_ready),
         .req_valid(req_valid),

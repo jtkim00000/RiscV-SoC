@@ -1,0 +1,13 @@
+CDC constraints: PASS
+Analysis: existing routed top, timing reanalysis only; no new placement/routing.
+Non-MIG failing endpoints: 0 (previously 31).
+Gray-pointer max-delay and bus-skew bounds: retained for all 8 unique crossings.
+Gray-pointer bus skew: PASS.
+Calibration synchronizer second-stage timing: retained.
+FIFO payload paths: bounded to one receiving-clock period from RAM launch clock pins.
+Reset exceptions: only asynchronous CLR/PRE inputs of named reset synchronizers.
+Calibration exception: only first-stage D input.
+Remaining MIG internal setup failures: 4.
+Worst remaining slack: -0.208 ns.
+Hold and pulse-width failing endpoints: 0.
+Rerun implementation to apply these constraints during placement/routing.

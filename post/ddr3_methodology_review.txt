@@ -1,0 +1,32 @@
+DDR3 methodology review
+
+TIMING-6 / TIMING-7:
+Both arose from the 12-bit MIG XADC temperature crossing, from the independent
+200 MHz reference clock to the DDR UI clock. MIG's generated 20 ns max-delay
+constraint included clock skew between independent oscillators. The scoped
+constraint in ip/DDR3/ddr_calibration_debug.xdc preserves that 20 ns limit using
+-datapath_only. No vendor RTL or generated constraints were changed.
+Rechecked both rules against the existing implemented checkpoint with the updated
+constraint: zero violations. All 12 temperature paths retain a 20 ns requirement.
+
+PDRC-190 (12 warnings):
+All concern MIG device_temp_sync_r5_reg -> device_temp_r_reg placement, the last
+stage of the temperature-monitor chain. Vendor RTL has five synchronizer stages
+and qualified capture after stable samples. This is a placement-quality warning;
+no vendor attributes, placement, or waivers were changed.
+
+LUTAR-1 (15 warnings):
+Reported LUT-combined reset sources occur in our CPU bridge/FIFOs/display reset
+logic, MIG, HDMI IP, and the debug hub. These are reset-topology warnings, not
+setup/hold failures. They still deserve a separate reset/glitch review; they were
+not waived or suppressed here and do not establish the cause of failed calibration.
+
+Additional warnings in the full report:
+TIMING-9: manually implemented CDC topology needs separate coverage review.
+TIMING-18: asynchronous reset_btn has no external clock-relative input delay.
+Other RAM mapping/advisory warnings are also still present.
+
+Validation only loaded the existing implemented checkpoint and reread constraints.
+No synthesis, implementation, or bitstream generation was launched.
+The saved implementation dashboard remains unchanged until constraints/reports
+are reloaded or the user reruns implementation.

@@ -22,14 +22,14 @@ if {[llength [get_files -quiet */ddr3_subsystem.bd]]} {
 }
 if {![llength [get_files -quiet */ddr3_subsystem.bd]] || ![llength [get_bd_cells -quiet]]} {
     set ddr_create_result [source [file join $ddr_repo_root ip DDR3 ddr3_subsystem.tcl]]
-    if {[llength [get_bd_cells -quiet]] != 5} {
+    if {[llength [get_bd_cells -quiet]] != 7} {
         error "DDR3 subsystem creation did not complete: $ddr_create_result"
     }
 }
 set ddr_bd [get_files */ddr3_subsystem.bd]
 open_bd_design $ddr_bd
 validate_bd_design
-foreach ddr_cell {mig_7series_0 clk_wiz_0 proc_sys_reset_0 xlconstant_0 simple_access} {
+foreach ddr_cell {mig_7series_0 clk_wiz_0 proc_sys_reset_0 xlconstant_0 simple_access ref_clock_unlocked mig_reset_or} {
     if {![llength [get_bd_cells -quiet $ddr_cell]]} {error "Missing DDR3 cell: $ddr_cell"}
 }
 save_bd_design

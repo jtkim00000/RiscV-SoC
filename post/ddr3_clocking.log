@@ -1,0 +1,20 @@
+DDR3 clock integration validation
+
+PASS: block design validates and output products generated.
+PASS: top.sv sys_clk_p/n -> generated wrapper ddr_sys_clk_p/n -> MIG SYS_CLK.
+PASS: system clock is external 100 MHz differential; MIG-generated C1/B1 LVDS_25
+      pin constraints and 10 ns root clock constraint retained without duplicates.
+PASS: reference Clock Wizard output is 200 MHz; obsolete 333.333 MHz output disabled.
+PASS: MIG reset is external reset OR !reference_clock_locked. Clock Wizard reset
+      remains external reset (no reset/lock feedback loop).
+PASS: saved project uses the updated repository wrapper; top remains top.
+PASS: updated block-design recreation script includes new clock configuration/reset gates.
+PASS: checkerboard behavioral simulation: all 3072 stores, 307200 pixels, reset replay.
+PASS: integrated display behavioral simulation: contention, RGB/sync alignment,
+      deliberate underflow, reset recovery.
+
+Simulation logs: post/checkerboard.log and post/display_system.log.
+Behavioral memory simulation does not verify physical DDR3 calibration or signal integrity.
+No synthesis, implementation, or bitstream generation was run for these changes.
+Next: user rebuilds synthesis/implementation, checks timing, generates bitstream,
+      programs FPGA and checks calibration/traffic diagnostic digits.

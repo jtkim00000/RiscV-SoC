@@ -1,15 +1,15 @@
-=== CPU 10 ns, DDR 14 ns ===
+=== CPU_HALF=5 DDR_HALF=7 ===
 #-----------------------------------------------------------
 # xsim v2026.1 (64-bit)
 # SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
 # IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
 # SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
-# Start of session at: Wed Dec 30 12:42:04 2026
-# Process ID         : 25900
-# Current directory  : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/cdc_uvm_run
-# Command line       : xsim.exe -log simulate.log -mode tcl -source {xsim.dir/ddr3_clock_domain_uvm/xsim_script.tcl}
-# Log file           : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/cdc_uvm_run/simulate.log
-# Journal file       : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/cdc_uvm_run\xsim.jou
+# Start of session at: Thu Dec 31 13:15:49 2026
+# Process ID         : 43908
+# Current directory  : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/async_fifo_run/bridge
+# Command line       : xsim.exe -log simulate_5_7.log -mode tcl -source {xsim.dir/bridge_uvm/xsim_script.tcl}
+# Log file           : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/async_fifo_run/bridge/simulate_5_7.log
+# Journal file       : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/async_fifo_run/bridge\xsim.jou
 # Running On         : Jesse-Loq
 # Platform           : Windows 11
 # Operating System   : 26300
@@ -20,10 +20,10 @@
 # Host memory        : 16849 MB
 # Swap memory        : 13421 MB
 # Total Virtual      : 30271 MB
-# Available Virtual  : 6543 MB
+# Available Virtual  : 4568 MB
 #-----------------------------------------------------------
-source xsim.dir/ddr3_clock_domain_uvm/xsim_script.tcl
-# xsim {ddr3_clock_domain_uvm} -autoloadwcfg -runall
+source xsim.dir/bridge_uvm/xsim_script.tcl
+# xsim {bridge_uvm} -testplusarg CPU_HALF_PERIOD_NS=5 -testplusarg DDR_HALF_PERIOD_NS=7 -autoloadwcfg -runall
 Time resolution is 1 ps
 run -all
 UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
@@ -96,20 +96,20 @@ UVM_FATAL :    0
 
 $finish called at time : 15843 ns : File "C:\AMDDesignTools\2026.1\Vivado\data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
 exit
-INFO: [Common 17-206] Exiting xsim at Wed Dec 30 12:42:07 2026...
+INFO: [Common 17-206] Exiting xsim at Thu Dec 31 13:15:52 2026...
 
-=== CPU 22 ns, DDR 6 ns ===
+=== CPU_HALF=7 DDR_HALF=5 ===
 #-----------------------------------------------------------
 # xsim v2026.1 (64-bit)
 # SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
 # IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
 # SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
-# Start of session at: Wed Dec 30 12:42:57 2026
-# Process ID         : 27316
-# Current directory  : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/cdc_uvm_run
-# Command line       : xsim.exe -log simulate_fast_ui.log -mode tcl -source {xsim.dir/ddr3_clock_domain_uvm/xsim_script.tcl}
-# Log file           : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/cdc_uvm_run/simulate_fast_ui.log
-# Journal file       : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/cdc_uvm_run\xsim.jou
+# Start of session at: Thu Dec 31 13:15:52 2026
+# Process ID         : 37916
+# Current directory  : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/async_fifo_run/bridge
+# Command line       : xsim.exe -log simulate_7_5.log -mode tcl -source {xsim.dir/bridge_uvm/xsim_script.tcl}
+# Log file           : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/async_fifo_run/bridge/simulate_7_5.log
+# Journal file       : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/async_fifo_run/bridge\xsim.jou
 # Running On         : Jesse-Loq
 # Platform           : Windows 11
 # Operating System   : 26300
@@ -120,10 +120,10 @@ INFO: [Common 17-206] Exiting xsim at Wed Dec 30 12:42:07 2026...
 # Host memory        : 16849 MB
 # Swap memory        : 13421 MB
 # Total Virtual      : 30271 MB
-# Available Virtual  : 6617 MB
+# Available Virtual  : 4601 MB
 #-----------------------------------------------------------
-source xsim.dir/ddr3_clock_domain_uvm/xsim_script.tcl
-# xsim {ddr3_clock_domain_uvm} -testplusarg CPU_HALF_PERIOD_NS=11 -testplusarg DDR_HALF_PERIOD_NS=3 -autoloadwcfg -runall
+source xsim.dir/bridge_uvm/xsim_script.tcl
+# xsim {bridge_uvm} -testplusarg CPU_HALF_PERIOD_NS=7 -testplusarg DDR_HALF_PERIOD_NS=5 -autoloadwcfg -runall
 Time resolution is 1 ps
 run -all
 UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
@@ -146,7 +146,7 @@ UVM-1.2
 
       (Specify +UVM_NO_RELNOTES to turn off this notice)
 
-CDC clocks: CPU half-period=11 ns, DDR half-period=3 ns
+CDC clocks: CPU half-period=7 ns, DDR half-period=5 ns
 UVM_INFO @ 0: reporter [RNTST] Running test ddr3_clock_domain_test...
 UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
 --------------------------------------------------------------------
@@ -174,10 +174,10 @@ uvm_test_top               ddr3_clock_domain_test        -     @347
 --------------------------------------------------------------------
 
 UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
-UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 24127000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
-UVM_INFO C:/Users/jance/Documents/Github/RiscV-SoC/tb/ddr3_clock_domain/ddr3_clock_domain_scoreboard.svh(148) @ 24127000: uvm_test_top.m_top_env.m_scoreboard [CDC_SUMMARY] Checks: 133, mismatches: 0
-UVM_INFO C:/Users/jance/Documents/Github/RiscV-SoC/tb/ddr3_clock_domain/ddr3_clock_domain_scoreboard.svh(152) @ 24127000: uvm_test_top.m_top_env.m_scoreboard [CDC_ACTIVITY] Requests delivered: 87, responses delivered: 46, reset samples: 2938, reset discards: 19/354, full samples: 57/549, write-pointer wraps: 3/1
-UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 24127000: reporter [UVM/REPORT/SERVER] 
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 15835000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO C:/Users/jance/Documents/Github/RiscV-SoC/tb/ddr3_clock_domain/ddr3_clock_domain_scoreboard.svh(148) @ 15835000: uvm_test_top.m_top_env.m_scoreboard [CDC_SUMMARY] Checks: 80, mismatches: 0
+UVM_INFO C:/Users/jance/Documents/Github/RiscV-SoC/tb/ddr3_clock_domain/ddr3_clock_domain_scoreboard.svh(152) @ 15835000: uvm_test_top.m_top_env.m_scoreboard [CDC_ACTIVITY] Requests delivered: 36, responses delivered: 44, reset samples: 1516, reset discards: 22/90, full samples: 109/163, write-pointer wraps: 1/1
+UVM_INFO C:AMDDesignTo����6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 15835000: reporter [UVM/REPORT/SERVER] 
 --- UVM Report Summary ---
 
 ** Report counts by severity
@@ -194,7 +194,7 @@ UVM_FATAL :    0
 [UVM/RELNOTES]     1
 [UVMTOP]     1
 
-$finish called at time : 24127 ns : File "C:\AMDDesignTools\2026.1\Vivado\data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+$finish called at time : 15835 ns : File "C:\AMDDesignTools\2026.1\Vivado\data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
 exit
-INFO: [Common 17-206] Exiting xsim at Wed Dec 30 12:42:59 2026...
+INFO: [Common 17-206] Exiting xsim at Thu Dec 31 13:15:55 2026...
 

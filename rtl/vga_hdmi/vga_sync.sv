@@ -5,6 +5,8 @@ module vga_sync (
 	output logic vsync,
 	output logic video_active,
 	output logic [9:0] px,
+	output logic [9:0] scan_x,
+    output logic [9:0] scan_y,
 	output logic [9:0] py
 );
     logic [15:0] h_count_value;
@@ -24,6 +26,9 @@ module vga_sync (
         .enable_v_counter(enable_v_counter),
         .v_count_value(v_count_value)
     );
+
+    assign scan_x = h_count_value[9:0];
+    assign scan_y = v_count_value[9:0];
 
     assign hsync = !((h_count_value >= 656) && (h_count_value < 752));
     assign vsync = !((v_count_value >= 490) && (v_count_value < 492));
