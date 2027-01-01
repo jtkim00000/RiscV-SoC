@@ -1,0 +1,33 @@
+#-----------------------------------------------------------
+# xsim v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Thu Dec 31 22:16:21 2026
+# Process ID         : 4896
+# Current directory  : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/program_image_run
+# Command line       : xsim.exe -log simulate.log -mode tcl -source {xsim.dir/program_image/xsim_script.tcl}
+# Log file           : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/program_image_run/simulate.log
+# Journal file       : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/program_image_run\xsim.jou
+# Running On         : Jesse-Loq
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen 7 7435HS                             
+# CPU Frequency      : 3094 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16849 MB
+# Swap memory        : 17610 MB
+# Total Virtual      : 34459 MB
+# Available Virtual  : 5409 MB
+#-----------------------------------------------------------
+source xsim.dir/program_image/xsim_script.tcl
+# xsim {program_image} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS: one readmemh image initializes all four banks, little-endian fetch, NOP padding and legacy bank files
+PASS: initialized SRAM retains unaligned clocked writes across bank rows
+PASS: CPU executes directly baked image; x1=39
+$finish called at time : 1660 ns : File "C:/Users/jance/Documents/Github/RiscV-SoC/tb/programs/program_image.sv" Line 70
+exit
+INFO: [Common 17-206] Exiting xsim at Thu Dec 31 22:16:23 2026...

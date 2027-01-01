@@ -11,7 +11,7 @@ class mem_wb_scoreboard extends uvm_scoreboard;
     logic [31:0] expected_MEM_W;
     logic [31:0] expected_MUL_W;
     logic [31:0] expected_PC_Plus_4_W;
-    logic [1:0] expected_REG_MUX_W;
+    logic [2:0] expected_REG_MUX_W;
     logic expected_REG_EN_W;
 
     function new(string name, uvm_component parent);

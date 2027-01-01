@@ -1,0 +1,35 @@
+#-----------------------------------------------------------
+# xsim v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Fri Jan  1 08:52:50 2027
+# Process ID         : 6648
+# Current directory  : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/c_display_run
+# Command line       : xsim.exe -log simulate.log -mode tcl -source {xsim.dir/c_display/xsim_script.tcl}
+# Log file           : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/c_display_run/simulate.log
+# Journal file       : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/c_display_run\xsim.jou
+# Running On         : Jesse-Loq
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen 7 7435HS                             
+# CPU Frequency      : 3094 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16849 MB
+# Swap memory        : 17610 MB
+# Total Virtual      : 34459 MB
+# Available Virtual  : 5769 MB
+#-----------------------------------------------------------
+source xsim.dir/c_display/xsim_script.tcl
+# xsim {c_display} -testplusarg HALT_PC=00000030 -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS: compiled C writes all 3072 framebuffer cells, reads back DDR, and returns to the bare-metal halt loop
+PASS: all 307200 output pixels match the compiled C bordered color gradient
+C_DISPLAY_SUMMARY: stores=3072 loads=1 pixels=307200 halt_pc=00000030
+$finish called at time : 50401120 ns : File "C:/Users/jance/Documents/Github/RiscV-SoC/tb/programs/c_display.sv" Line 79
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:22 . Memory (MB): peak = 228.992 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 19100 KB (Peak: 19100 KB), Simulation CPU Usage: 22061 ms
+INFO: [Common 17-206] Exiting xsim at Fri Jan  1 08:53:14 2027...

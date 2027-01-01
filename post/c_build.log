@@ -1,0 +1,8 @@
+PASS: installed GCC 13.4.0 builds RV32IM/ILP32 C plus custom startup/linker.
+PASS: display_gradient is 204 bytes / 51 validated instructions, within 2048-byte ROM.
+PASS: unsupported ECALL, EBREAK, FENCE/FENCE.I, CSR, compressed, atomic and floating-point encodings are rejected.
+PASS: unsupported initialized data is rejected by the linker.
+PASS: heavy C comments leave the linked machine-code bytes unchanged.
+PASS: compiled-C integration checks 3072 framebuffer stores, DDR readback, bare-metal return, and all 307200 display pixels.
+PASS: ID_EX, EX_MEM, MEM_WB UVM tests each report 100 checks, zero mismatches/errors/fatals after fixing REG_MUX width to 3 bits.
+No synthesis, implementation, or bitstream generation launched. Hardware validation awaits the user's build.

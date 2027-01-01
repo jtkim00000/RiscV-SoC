@@ -8,7 +8,7 @@ interface mem_wb_if (input bit clk);
     logic [31:0] MUL_M, MUL_W;
     logic [31:0] PC_Plus_4_M, PC_Plus_4_W;
 
-    logic [1:0] REG_MUX_M, REG_MUX_W;
+    logic [2:0] REG_MUX_M, REG_MUX_W;
     logic REG_EN_M, REG_EN_W;
 
     clocking mem_wb_cb @(posedge clk);

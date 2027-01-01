@@ -7,7 +7,7 @@ class mem_wb_item extends uvm_sequence_item;
     rand bit [31:0] MEM_M;
     rand bit [31:0] MUL_M;
     rand bit [31:0] PC_Plus_4_M;
-    rand bit [1:0] REG_MUX_M;
+    rand bit [2:0] REG_MUX_M;
     rand bit REG_EN_M;
     logic [31:0] Instr_W;
     logic [31:0] Imm_W;
@@ -15,7 +15,7 @@ class mem_wb_item extends uvm_sequence_item;
     logic [31:0] MEM_W;
     logic [31:0] MUL_W;
     logic [31:0] PC_Plus_4_W;
-    logic [1:0] REG_MUX_W;
+    logic [2:0] REG_MUX_W;
     logic REG_EN_W;
 
     `uvm_object_utils_begin(mem_wb_item)

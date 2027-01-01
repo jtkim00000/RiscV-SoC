@@ -3,8 +3,8 @@
 # SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
 # IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
 # SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
-# Start of session at: Thu Dec 31 21:39:03 2026
-# Process ID         : 41264
+# Start of session at: Thu Dec 31 22:16:39 2026
+# Process ID         : 33256
 # Current directory  : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/display_system_run
 # Command line       : xsim.exe -log simulate.log -mode tcl -source {xsim.dir/display_system/xsim_script.tcl}
 # Log file           : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/display_system_run/simulate.log
@@ -19,7 +19,7 @@
 # Host memory        : 16849 MB
 # Swap memory        : 17610 MB
 # Total Virtual      : 34459 MB
-# Available Virtual  : 4937 MB
+# Available Virtual  : 5463 MB
 #-----------------------------------------------------------
 source xsim.dir/display_system/xsim_script.tcl
 # xsim {display_system} -autoloadwcfg -runall
@@ -31,7 +31,7 @@ PASS: reset flushes ownership/transactions and display resumes from row zero
 SYSTEM_SUMMARY: pixels=321280 sync_checks=1289598 rows=52 bank_returns=50 CPU stores/loads=17522/17522 CPU responses=35043 display_requests=1664 contention_cycles=6
 PASS: integrated display system
 $finish called at time : 51586160 ns : File "C:/Users/jance/Documents/Github/RiscV-SoC/tb/display_system/display_system_tb.sv" Line 149
-run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:26 . Memory (MB): peak = 237.574 ; gain = 0.000
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:25 . Memory (MB): peak = 237.098 ; gain = 0.000
 exit
-INFO: xsimkernel Simulation Memory Usage: 19624 KB (Peak: 19624 KB), Simulation CPU Usage: 26499 ms
-INFO: [Common 17-206] Exiting xsim at Thu Dec 31 21:39:32 2026...
+INFO: xsimkernel Simulation Memory Usage: 19544 KB (Peak: 19544 KB), Simulation CPU Usage: 25233 ms
+INFO: [Common 17-206] Exiting xsim at Thu Dec 31 22:17:06 2026...

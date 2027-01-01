@@ -2,7 +2,9 @@ module sram #(
     parameter string INIT_FILE0 = "",
     parameter string INIT_FILE1 = "",
     parameter string INIT_FILE2 = "",
-    parameter string INIT_FILE3 = ""
+    parameter string INIT_FILE3 = "",
+    // Optional complete little-endian byte image; takes priority over bank files.
+    parameter string INIT_FILE = ""
 ) (
     sram_if.DUT sramif
 );
@@ -21,7 +23,8 @@ module sram #(
 
         byte_ram #(
             .DEPTH     (512),
-            .INIT_FILE (BANK_FILE)
+            .INIT_FILE (INIT_FILE != "" ? INIT_FILE : BANK_FILE),
+            .INIT_BANK (INIT_FILE != "" ? bank : -1)
         ) ram (
             .clk          (sramif.clk),
             .write_enable (bank_write_enable[bank]),

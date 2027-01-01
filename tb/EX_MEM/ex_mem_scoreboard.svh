@@ -11,7 +11,7 @@ class ex_mem_scoreboard extends uvm_scoreboard;
     logic [31:0] expected_MUL_M;
     logic [31:0] expected_RS2_M;
     logic [31:0] expected_PC_Plus_4_M;
-    logic [1:0] expected_REG_MUX_M;
+    logic [2:0] expected_REG_MUX_M;
     logic expected_REG_EN_M;
     logic expected_WE_M;
     logic expected_SZ_M;

@@ -3,12 +3,12 @@
 # SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
 # IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
 # SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
-# Start of session at: Tue Dec 29 19:35:11 2026
-# Process ID         : 34920
-# Current directory  : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/pipeline_enable_uvm/mem_wb
+# Start of session at: Fri Jan  1 08:52:14 2027
+# Process ID         : 18232
+# Current directory  : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/pipeline_uvm/mem_wb
 # Command line       : xsim.exe -log simulate.log -mode tcl -source {xsim.dir/mem_wb_snapshot/xsim_script.tcl}
-# Log file           : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/pipeline_enable_uvm/mem_wb/simulate.log
-# Journal file       : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/pipeline_enable_uvm/mem_wb\xsim.jou
+# Log file           : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/pipeline_uvm/mem_wb/simulate.log
+# Journal file       : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/pipeline_uvm/mem_wb\xsim.jou
 # Running On         : Jesse-Loq
 # Platform           : Windows 11
 # Operating System   : 26300
@@ -17,9 +17,9 @@
 # CPU Physical cores : 8
 # CPU Logical cores  : 16
 # Host memory        : 16849 MB
-# Swap memory        : 14527 MB
-# Total Virtual      : 31377 MB
-# Available Virtual  : 3853 MB
+# Swap memory        : 17610 MB
+# Total Virtual      : 34459 MB
+# Available Virtual  : 5778 MB
 #-----------------------------------------------------------
 source xsim.dir/mem_wb_snapshot/xsim_script.tcl
 # xsim {mem_wb_snapshot} -autoloadwcfg -runall
@@ -92,4 +92,4 @@ UVM_FATAL :    0
 
 $finish called at time : 2011 ns : File "C:\AMDDesignTools\2026.1\Vivado\data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
 exit
-INFO: [Common 17-206] Exiting xsim at Tue Dec 29 19:35:13 2026...
+INFO: [Common 17-206] Exiting xsim at Fri Jan  1 08:52:17 2027...

@@ -11,7 +11,7 @@ class id_ex_scoreboard extends uvm_scoreboard;
     logic [31:0] expected_RS1_E;
     logic [31:0] expected_RS2_E;
     logic [31:0] expected_PC_Plus_4_E;
-    logic [1:0] expected_REG_MUX_E;
+    logic [2:0] expected_REG_MUX_E;
     logic expected_REG_EN_E;
     logic expected_WE_E;
     logic expected_SZ_E;

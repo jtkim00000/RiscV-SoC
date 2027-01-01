@@ -1,0 +1,232 @@
+
+C:\Users\jance\Documents\Github\RiscV-SoC\.build\showcase_programs\small_game_of_life\small_game_of_life.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	00010117          	auipc	x2,0x10
+   4:	00010113          	addi	x2,x2,0 # 10000 <__stack_top>
+   8:	00008297          	auipc	x5,0x8
+   c:	ff828293          	addi	x5,x5,-8 # 8000 <num_neighbors.0>
+  10:	00009317          	auipc	x6,0x9
+  14:	1f030313          	addi	x6,x6,496 # 9200 <__bss_end>
+  18:	0062f863          	bgeu	x5,x6,28 <_start+0x28>
+  1c:	0002a023          	sw	x0,0(x5)
+  20:	00428293          	addi	x5,x5,4
+  24:	ff5ff06f          	jal	x0,18 <_start+0x18>
+  28:	00000097          	auipc	x1,0x0
+  2c:	00c080e7          	jalr	x1,12(x1) # 34 <main>
+
+00000030 <_halt>:
+  30:	0000006f          	jal	x0,30 <_halt>
+
+00000034 <main>:
+  34:	fc010113          	addi	x2,x2,-64
+  38:	00009637          	lui	x12,0x9
+  3c:	14344e37          	lui	x28,0x14344
+  40:	03104eb7          	lui	x29,0x3104
+  44:	01800f37          	lui	x30,0x1800
+  48:	00c00fb7          	lui	x31,0xc00
+  4c:	010002b7          	lui	x5,0x1000
+  50:	01712e23          	sw	x23,28(x2)
+  54:	01812c23          	sw	x24,24(x2)
+  58:	01912a23          	sw	x25,20(x2)
+  5c:	01a12823          	sw	x26,16(x2)
+  60:	01b12623          	sw	x27,12(x2)
+  64:	90060393          	addi	x7,x12,-1792 # 8900 <alive.1>
+  68:	90060893          	addi	x17,x12,-1792
+  6c:	02112e23          	sw	x1,60(x2)
+  70:	02812c23          	sw	x8,56(x2)
+  74:	02912a23          	sw	x9,52(x2)
+  78:	03212823          	sw	x18,48(x2)
+  7c:	03312623          	sw	x19,44(x2)
+  80:	03412423          	sw	x20,40(x2)
+  84:	03512223          	sw	x21,36(x2)
+  88:	03612023          	sw	x22,32(x2)
+  8c:	ffc00693          	addi	x13,x0,-4
+  90:	00000513          	addi	x10,x0,0
+  94:	90060613          	addi	x12,x12,-1792
+  98:	0c000b93          	addi	x23,x0,192
+  9c:	00800c13          	addi	x24,x0,8
+  a0:	00700c93          	addi	x25,x0,7
+  a4:	00600d13          	addi	x26,x0,6
+  a8:	01c00313          	addi	x6,x0,28
+  ac:	10104db7          	lui	x27,0x10104
+  b0:	030e0e13          	addi	x28,x28,48 # 14344030 <__stack_top+0x14334030>
+  b4:	030e8e93          	addi	x29,x29,48 # 3104030 <__stack_top+0x30f4030>
+  b8:	611f0f13          	addi	x30,x30,1553 # 1800611 <__stack_top+0x17f0611>
+  bc:	303f8f93          	addi	x31,x31,771 # c00303 <__stack_top+0xbf0303>
+  c0:	fff28293          	addi	x5,x5,-1 # ffffff <__stack_top+0xfeffff>
+  c4:	037505b3          	mul	x11,x10,x23
+  c8:	000047b7          	lui	x15,0x4
+  cc:	00000713          	addi	x14,x0,0
+  d0:	00500b13          	addi	x22,x0,5
+  d4:	00100a93          	addi	x21,x0,1
+  d8:	00200a13          	addi	x20,x0,2
+  dc:	00300993          	addi	x19,x0,3
+  e0:	00400913          	addi	x18,x0,4
+  e4:	01900493          	addi	x9,x0,25
+  e8:	01800413          	addi	x8,x0,24
+  ec:	00f585b3          	add	x11,x11,x15
+  f0:	02f00093          	addi	x1,x0,47
+  f4:	00068793          	addi	x15,x13,0
+  f8:	14069c63          	bne	x13,x0,250 <main+0x21c>
+  fc:	00100793          	addi	x15,x0,1
+ 100:	1e671a63          	bne	x14,x6,2f4 <main+0x2c0>
+ 104:	00e88833          	add	x16,x17,x14
+ 108:	00f80023          	sb	x15,0(x16)
+ 10c:	00070863          	beq	x14,x0,11c <main+0xe8>
+ 110:	00050663          	beq	x10,x0,11c <main+0xe8>
+ 114:	00170463          	beq	x14,x1,11c <main+0xe8>
+ 118:	1e151a63          	bne	x10,x1,30c <main+0x2d8>
+ 11c:	00ff07b7          	lui	x15,0xff0
+ 120:	00f5a023          	sw	x15,0(x11)
+ 124:	00170713          	addi	x14,x14,1
+ 128:	03000793          	addi	x15,x0,48
+ 12c:	00458593          	addi	x11,x11,4
+ 130:	fcf712e3          	bne	x14,x15,f4 <main+0xc0>
+ 134:	00150513          	addi	x10,x10,1
+ 138:	03088893          	addi	x17,x17,48
+ 13c:	00168693          	addi	x13,x13,1
+ 140:	f8e512e3          	bne	x10,x14,c4 <main+0x90>
+ 144:	000082b7          	lui	x5,0x8
+ 148:	00001f37          	lui	x30,0x1
+ 14c:	01000fb7          	lui	x31,0x1000
+ 150:	00028413          	addi	x8,x5,0 # 8000 <num_neighbors.0>
+ 154:	02f00e93          	addi	x29,x0,47
+ 158:	fff00493          	addi	x9,x0,-1
+ 15c:	00200093          	addi	x1,x0,2
+ 160:	03000693          	addi	x13,x0,48
+ 164:	930f0f13          	addi	x30,x30,-1744 # 930 <__text_end+0x5bc>
+ 168:	ffff8f93          	addi	x31,x31,-1 # ffffff <__stack_top+0xfeffff>
+ 16c:	00028913          	addi	x18,x5,0
+ 170:	00000793          	addi	x15,x0,0
+ 174:	00090713          	addi	x14,x18,0
+ 178:	00000813          	addi	x16,x0,0
+ 17c:	00070023          	sb	x0,0(x14)
+ 180:	fff78e13          	addi	x28,x15,-1 # feffff <__stack_top+0xfdffff>
+ 184:	fff00313          	addi	x6,x0,-1
+ 188:	fff80593          	addi	x11,x16,-1
+ 18c:	fff00893          	addi	x17,x0,-1
+ 190:	01136533          	or	x10,x6,x17
+ 194:	02050663          	beq	x10,x0,1c0 <main+0x18c>
+ 198:	03cee463          	bltu	x29,x28,1c0 <main+0x18c>
+ 19c:	02958263          	beq	x11,x9,1c0 <main+0x18c>
+ 1a0:	02d58063          	beq	x11,x13,1c0 <main+0x18c>
+ 1a4:	02de0533          	mul	x10,x28,x13
+ 1a8:	00074983          	lbu	x19,0(x14)
+ 1ac:	00750533          	add	x10,x10,x7
+ 1b0:	00b50533          	add	x10,x10,x11
+ 1b4:	00054503          	lbu	x10,0(x10)
+ 1b8:	01350533          	add	x10,x10,x19
+ 1bc:	00a70023          	sb	x10,0(x14)
+ 1c0:	00188893          	addi	x17,x17,1
+ 1c4:	00158593          	addi	x11,x11,1
+ 1c8:	fc1894e3          	bne	x17,x1,190 <main+0x15c>
+ 1cc:	00130313          	addi	x6,x6,1
+ 1d0:	001e0e13          	addi	x28,x28,1
+ 1d4:	fa131ae3          	bne	x6,x1,188 <main+0x154>
+ 1d8:	00180813          	addi	x16,x16,1
+ 1dc:	00170713          	addi	x14,x14,1
+ 1e0:	f8d81ee3          	bne	x16,x13,17c <main+0x148>
+ 1e4:	00178793          	addi	x15,x15,1
+ 1e8:	03090913          	addi	x18,x18,48
+ 1ec:	f8d794e3          	bne	x15,x13,174 <main+0x140>
+ 1f0:	00300813          	addi	x16,x0,3
+ 1f4:	fd078713          	addi	x14,x15,-48
+ 1f8:	00e405b3          	add	x11,x8,x14
+ 1fc:	0005c583          	lbu	x11,0(x11)
+ 200:	00100513          	addi	x10,x0,1
+ 204:	01058e63          	beq	x11,x16,220 <main+0x1ec>
+ 208:	00e60533          	add	x10,x12,x14
+ 20c:	00054883          	lbu	x17,0(x10)
+ 210:	00000513          	addi	x10,x0,0
+ 214:	00088663          	beq	x17,x0,220 <main+0x1ec>
+ 218:	ffe58593          	addi	x11,x11,-2
+ 21c:	0015b513          	sltiu	x10,x11,1
+ 220:	00e605b3          	add	x11,x12,x14
+ 224:	00a58023          	sb	x10,0(x11)
+ 228:	00170713          	addi	x14,x14,1
+ 22c:	fcf716e3          	bne	x14,x15,1f8 <main+0x1c4>
+ 230:	03070793          	addi	x15,x14,48
+ 234:	fde790e3          	bne	x15,x30,1f4 <main+0x1c0>
+ 238:	00038513          	addi	x10,x7,0
+ 23c:	00000713          	addi	x14,x0,0
+ 240:	0c000313          	addi	x6,x0,192
+ 244:	000048b7          	lui	x17,0x4
+ 248:	00ff0e37          	lui	x28,0xff0
+ 24c:	0fc0006f          	jal	x0,348 <main+0x314>
+ 250:	03569263          	bne	x13,x21,274 <main+0x240>
+ 254:	fe670813          	addi	x16,x14,-26
+ 258:	ffd87813          	andi	x16,x16,-3
+ 25c:	ea0804e3          	beq	x16,x0,104 <main+0xd0>
+ 260:	05a69a63          	bne	x13,x26,2b4 <main+0x280>
+ 264:	00000793          	addi	x15,x0,0
+ 268:	e8e36ee3          	bltu	x6,x14,104 <main+0xd0>
+ 26c:	00edd7b3          	srl	x15,x27,x14
+ 270:	0940006f          	jal	x0,304 <main+0x2d0>
+ 274:	03469263          	bne	x13,x20,298 <main+0x264>
+ 278:	ff070813          	addi	x16,x14,-16
+ 27c:	01700793          	addi	x15,x0,23
+ 280:	ff07e0e3          	bltu	x15,x16,260 <main+0x22c>
+ 284:	010fd833          	srl	x16,x31,x16
+ 288:	00187813          	andi	x16,x16,1
+ 28c:	00100793          	addi	x15,x0,1
+ 290:	e6081ae3          	bne	x16,x0,104 <main+0xd0>
+ 294:	fcdff06f          	jal	x0,260 <main+0x22c>
+ 298:	03369863          	bne	x13,x19,2c8 <main+0x294>
+ 29c:	ff170813          	addi	x16,x14,-15
+ 2a0:	01046a63          	bltu	x8,x16,2b4 <main+0x280>
+ 2a4:	010f5833          	srl	x16,x30,x16
+ 2a8:	00187813          	andi	x16,x16,1
+ 2ac:	00100793          	addi	x15,x0,1
+ 2b0:	e4081ae3          	bne	x16,x0,104 <main+0xd0>
+ 2b4:	03969663          	bne	x13,x25,2e0 <main+0x2ac>
+ 2b8:	ff170793          	addi	x15,x14,-15
+ 2bc:	ffb7f793          	andi	x15,x15,-5
+ 2c0:	0017b793          	sltiu	x15,x15,1
+ 2c4:	e41ff06f          	jal	x0,104 <main+0xd0>
+ 2c8:	03269663          	bne	x13,x18,2f4 <main+0x2c0>
+ 2cc:	00e4ea63          	bltu	x9,x14,2e0 <main+0x2ac>
+ 2d0:	00eed833          	srl	x16,x29,x14
+ 2d4:	00187813          	andi	x16,x16,1
+ 2d8:	00100793          	addi	x15,x0,1
+ 2dc:	e20814e3          	bne	x16,x0,104 <main+0xd0>
+ 2e0:	00000793          	addi	x15,x0,0
+ 2e4:	e38690e3          	bne	x13,x24,104 <main+0xd0>
+ 2e8:	ff070793          	addi	x15,x14,-16
+ 2ec:	0027b793          	sltiu	x15,x15,2
+ 2f0:	e15ff06f          	jal	x0,104 <main+0xd0>
+ 2f4:	f76696e3          	bne	x13,x22,260 <main+0x22c>
+ 2f8:	00000793          	addi	x15,x0,0
+ 2fc:	e0e364e3          	bltu	x6,x14,104 <main+0xd0>
+ 300:	00ee57b3          	srl	x15,x28,x14
+ 304:	0017f793          	andi	x15,x15,1
+ 308:	dfdff06f          	jal	x0,104 <main+0xd0>
+ 30c:	00000813          	addi	x16,x0,0
+ 310:	00078463          	beq	x15,x0,318 <main+0x2e4>
+ 314:	00028813          	addi	x16,x5,0
+ 318:	0105a023          	sw	x16,0(x11)
+ 31c:	e09ff06f          	jal	x0,124 <main+0xf0>
+ 320:	00070663          	beq	x14,x0,32c <main+0x2f8>
+ 324:	01d58463          	beq	x11,x29,32c <main+0x2f8>
+ 328:	03d71863          	bne	x14,x29,358 <main+0x324>
+ 32c:	01c7a023          	sw	x28,0(x15)
+ 330:	00158593          	addi	x11,x11,1
+ 334:	00478793          	addi	x15,x15,4
+ 338:	fed594e3          	bne	x11,x13,320 <main+0x2ec>
+ 33c:	00170713          	addi	x14,x14,1
+ 340:	03050513          	addi	x10,x10,48
+ 344:	e2d704e3          	beq	x14,x13,16c <main+0x138>
+ 348:	026707b3          	mul	x15,x14,x6
+ 34c:	00000593          	addi	x11,x0,0
+ 350:	011787b3          	add	x15,x15,x17
+ 354:	fd9ff06f          	jal	x0,32c <main+0x2f8>
+ 358:	00b50833          	add	x16,x10,x11
+ 35c:	00084903          	lbu	x18,0(x16)
+ 360:	00000813          	addi	x16,x0,0
+ 364:	00090463          	beq	x18,x0,36c <main+0x338>
+ 368:	000f8813          	addi	x16,x31,0
+ 36c:	0107a023          	sw	x16,0(x15)
+ 370:	fc1ff06f          	jal	x0,330 <main+0x2fc>

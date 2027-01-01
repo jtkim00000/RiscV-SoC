@@ -1,0 +1,62 @@
+
+C:\Users\jance\Documents\Github\RiscV-SoC\.build\showcase_programs\display_gradient\display_gradient.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	00010117          	auipc	x2,0x10
+   4:	00010113          	addi	x2,x2,0 # 10000 <__stack_top>
+   8:	00008297          	auipc	x5,0x8
+   c:	ff828293          	addi	x5,x5,-8 # 8000 <__bss_end>
+  10:	00008317          	auipc	x6,0x8
+  14:	ff030313          	addi	x6,x6,-16 # 8000 <__bss_end>
+  18:	0062f863          	bgeu	x5,x6,28 <_start+0x28>
+  1c:	0002a023          	sw	x0,0(x5)
+  20:	00428293          	addi	x5,x5,4
+  24:	ff5ff06f          	jal	x0,18 <_start+0x18>
+  28:	00000097          	auipc	x1,0x0
+  2c:	00c080e7          	jalr	x1,12(x1) # 34 <main>
+
+00000030 <_halt>:
+  30:	0000006f          	jal	x0,30 <_halt>
+
+00000034 <main>:
+  34:	010006b7          	lui	x13,0x1000
+  38:	00000713          	addi	x14,x0,0
+  3c:	50000893          	addi	x17,x0,1280
+  40:	00004537          	lui	x10,0x4
+  44:	fff68693          	addi	x13,x13,-1 # ffffff <__stack_top+0xfeffff>
+  48:	04000313          	addi	x6,x0,64
+  4c:	03f00e93          	addi	x29,x0,63
+  50:	02f00f13          	addi	x30,x0,47
+  54:	03000e13          	addi	x28,x0,48
+  58:	00871593          	slli	x11,x14,0x8
+  5c:	03170833          	mul	x16,x14,x17
+  60:	00a585b3          	add	x11,x11,x10
+  64:	00000613          	addi	x12,x0,0
+  68:	00068793          	addi	x15,x13,0
+  6c:	0280006f          	jal	x0,94 <main+0x60>
+  70:	00068793          	addi	x15,x13,0
+  74:	02070063          	beq	x14,x0,94 <main+0x60>
+  78:	01d60e63          	beq	x12,x29,94 <main+0x60>
+  7c:	01e70c63          	beq	x14,x30,94 <main+0x60>
+  80:	00e647b3          	xor	x15,x12,x14
+  84:	00279793          	slli	x15,x15,0x2
+  88:	01261f93          	slli	x31,x12,0x12
+  8c:	01f7e7b3          	or	x15,x15,x31
+  90:	0107e7b3          	or	x15,x15,x16
+  94:	00f5a023          	sw	x15,0(x11)
+  98:	00160613          	addi	x12,x12,1
+  9c:	00458593          	addi	x11,x11,4
+  a0:	fc6618e3          	bne	x12,x6,70 <main+0x3c>
+  a4:	00170713          	addi	x14,x14,1
+  a8:	fbc718e3          	bne	x14,x28,58 <main+0x24>
+  ac:	00007737          	lui	x14,0x7
+  b0:	010007b7          	lui	x15,0x1000
+  b4:	ffc70713          	addi	x14,x14,-4 # 6ffc <__text_end+0x6f30>
+  b8:	fff78793          	addi	x15,x15,-1 # ffffff <__stack_top+0xfeffff>
+  bc:	00072683          	lw	x13,0(x14)
+  c0:	fef69ee3          	bne	x13,x15,bc <main+0x88>
+  c4:	00000513          	addi	x10,x0,0
+  c8:	00008067          	jalr	x0,0(x1)

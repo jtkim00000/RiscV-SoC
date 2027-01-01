@@ -9,7 +9,7 @@ interface id_ex_if (input bit clk);
     logic [31:0] RS2_D, RS2_E;
     logic [31:0] PC_Plus_4_D, PC_Plus_4_E;
 
-    logic [1:0] REG_MUX_D, REG_MUX_E;
+    logic [2:0] REG_MUX_D, REG_MUX_E;
     logic REG_EN_D, REG_EN_E;
     logic WE_D, WE_E;
     logic SZ_D, SZ_E;

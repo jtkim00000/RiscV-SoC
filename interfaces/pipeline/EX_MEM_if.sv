@@ -8,7 +8,7 @@ interface ex_mem_if (input bit clk);
     logic [31:0] RS2_E, RS2_M;
     logic [31:0] PC_Plus_4_E, PC_Plus_4_M;
 
-    logic [1:0] REG_MUX_E, REG_MUX_M;
+    logic [2:0] REG_MUX_E, REG_MUX_M;
     logic REG_EN_E, REG_EN_M;
     logic WE_E, WE_M;
     logic SZ_E, SZ_M;

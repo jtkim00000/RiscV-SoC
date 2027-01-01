@@ -1,11 +1,9 @@
 module top #(
-    parameter int VIDEO_NX = 64,
+    parameter int VIDEO_NX = 48,
     parameter int VIDEO_NY = 48,
     parameter logic [31:0] FRAMEBUFFER_BASE = 32'h0000_4000,
-    parameter string PROGRAM_INIT_FILE0 = "",
-    parameter string PROGRAM_INIT_FILE1 = "",
-    parameter string PROGRAM_INIT_FILE2 = "",
-    parameter string PROGRAM_INIT_FILE3 = "",
+    // Change this one path to select the program baked into instruction memory.
+    parameter string PROGRAM_INIT_FILE = "C:/Users/jance/Documents/Github/RiscV-SoC/showcase_programs/machine_code/small_game_of_life.hex",
     parameter bit REQUIRE_PROGRAM_INIT = 1'b1,
     parameter bit ENABLE_DDR_CALIBRATION_ILA = 1'b1
 ) (
@@ -49,10 +47,8 @@ module top #(
     initial begin
         // The board build must not silently synthesize an empty instruction ROM.
         // A simulation that injects instructions hierarchically can opt out.
-        if (REQUIRE_PROGRAM_INIT &&
-            (PROGRAM_INIT_FILE0 == "" || PROGRAM_INIT_FILE1 == "" ||
-             PROGRAM_INIT_FILE2 == "" || PROGRAM_INIT_FILE3 == ""))
-            $fatal(1, "No instruction image selected. Use ip/programs/program_memory.tcl to select a hex image from showcase_programs before synthesis.");
+        if (REQUIRE_PROGRAM_INIT && PROGRAM_INIT_FILE == "")
+            $fatal(1, "Set PROGRAM_INIT_FILE to a byte-hex image in showcase_programs/machine_code before synthesis.");
         if (FRAMEBUFFER_BASE[2:0] != 0 ||
             64'(FRAMEBUFFER_BASE) + 64'(VIDEO_NX) * 64'(VIDEO_NY) * 64'd4 > 64'h0800_0000)
             $fatal(1, "Framebuffer must be eight-byte aligned and fit in DDR3");
@@ -152,10 +148,7 @@ module top #(
 
     // CPU DDR ports are already in ui_clk after the bridge inside cpu.sv.
     cpu #(
-        .INIT_FILE0(PROGRAM_INIT_FILE0),
-        .INIT_FILE1(PROGRAM_INIT_FILE1),
-        .INIT_FILE2(PROGRAM_INIT_FILE2),
-        .INIT_FILE3(PROGRAM_INIT_FILE3)
+        .INIT_FILE(PROGRAM_INIT_FILE)
     ) cpu (
         .clk(cpu_clk),
         .reset(reset_pipe[1]),

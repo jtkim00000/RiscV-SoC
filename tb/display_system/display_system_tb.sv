@@ -2,7 +2,7 @@
 module display_system_tb;
     bit clk=0,reset_btn=1;
     always #5 clk=~clk;
-    top #(.REQUIRE_PROGRAM_INIT(1'b0), .ENABLE_DDR_CALIBRATION_ILA(1'b0)) dut(.clk(clk),.reset_btn(reset_btn),.sys_clk_p(clk),.sys_clk_n(~clk));
+    top #(.PROGRAM_INIT_FILE(""), .REQUIRE_PROGRAM_INIT(1'b0), .ENABLE_DDR_CALIBRATION_ILA(1'b0)) dut(.clk(clk),.reset_btn(reset_btn),.sys_clk_p(clk),.sys_clk_n(~clk));
     function automatic logic [31:0] instruction(int word_addr);
         case(word_addr)
             0: return 32'h000080b7;
