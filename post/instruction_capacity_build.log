@@ -1,0 +1,7 @@
+PASS: compiler/linker accept a 2860-byte program (larger than the previous 2048-byte limit).
+PASS: compiler/linker reject a program exceeding 8192 bytes.
+PASS: generated hex padding ends at byte address 0x1fff.
+PASS: instruction-capacity simulation covers high addresses, bank carry, capacity wrap, NOP padding, and CPU execution.
+PASS: integrated display and compiled-C display regressions.
+PASS: demo C sources and hex files, Vivado project, and saved bitstream remain unchanged.
+No synthesis, implementation, bitstream generation, or FPGA programming was performed.

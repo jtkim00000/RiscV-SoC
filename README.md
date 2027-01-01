@@ -7,9 +7,11 @@ Custom hardware is written in SystemVerilog RTL and verified through UVM testben
 
 Program Workflow:
 powershell -NoProfile -ExecutionPolicy Bypass -File .\showcase_programs\build.ps1 my_program
-set image {C:/Users/jance/Documents/Github/RiscV-SoC/showcase_programs/machine_code/small_game_of_life.hex}
+set image {C:/Users/jance/Documents/Github/RiscV-SoC/showcase_programs/machine_code/large_game_of_life.hex}
 add_files -norecurse -fileset sources_1 $image
 set_property FILE_TYPE {Memory Initialization Files} [get_files $image]
+set_property generic {} [get_filesets sources_1]
+get_property generic [get_filesets sources_1]
 
 <!-- ## Table of Contents 
 - [Results](#results)
@@ -67,9 +69,11 @@ Images use **one two-digit hex token per byte, in little-endian order**; four
 bytes may share a line. For example, instruction `00108093` is `93 80 10 00`.
 `counter.hex` is a hand-written smoke test that repeatedly increments CPU register
 x1. It does not write the framebuffer or drive the seven-segment counter.
-The instruction memory holds 2048 bytes (512 RV32IM instructions), starts at
+The instruction memory holds 8192 bytes (2048 RV32IM instructions), starts at
 address zero, and pads unspecified locations with `00000013` NOPs.
-The sample's `@000007ff` directive is a byte address, not an instruction index.
+New builds end at byte address `@00001fff`; these directives are byte addresses,
+not instruction indices. Existing smaller images ending at `@000007ff` remain
+valid: the larger memory's unused locations are initialized to NOPs.
 
 After changing the image, rerun synthesis, implementation, timing checks, and
 bitstream generation yourself, then program the FPGA. The file contents become
@@ -152,3 +156,16 @@ yourself to update the baked program. BTN0 restarts the C program from `_start`.
 
 References: [GCC RISC-V options](https://gcc.gnu.org/onlinedocs/gcc/RISC-V-Options.html),
 [GCC volatile semantics](https://gcc.gnu.org/onlinedocs/gcc/Volatiles.html). -->
+
+
+The board top and CPU now default to **8 KiB instruction memory** (2,048 fixed-width
+instructions), implemented as four 2,048-byte LUTRAM banks. `sram.SIZE_BYTES`
+controls capacity per instance and retains a 2 KiB default for existing SRAM tests.
+The CPU passes `INSTRUCTION_BYTES` to its instruction-memory instance explicitly.
+The linker and build-script limit are both 8 KiB. DDR data, stack, framebuffer,
+and grid dimensions are unchanged by this expansion.
+
+This source change does not modify the running FPGA. It takes effect only after
+you choose to rebuild synthesis/implementation/bitstream and program the board.
+Inspect resource use and timing on that build; simulation does not establish
+hardware fit or timing closure for the larger memory.

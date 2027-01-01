@@ -1,9 +1,10 @@
 module top #(
-    parameter int VIDEO_NX = 48,
-    parameter int VIDEO_NY = 48,
-    parameter logic [31:0] FRAMEBUFFER_BASE = 32'h0000_4000,
+    parameter int VIDEO_NX = 160,
+    parameter int VIDEO_NY = 120,
+    parameter logic [31:0] FRAMEBUFFER_BASE = 32'h0010_0000,
     // Change this one path to select the program baked into instruction memory.
-    parameter string PROGRAM_INIT_FILE = "C:/Users/jance/Documents/Github/RiscV-SoC/showcase_programs/machine_code/small_game_of_life.hex",
+    parameter string PROGRAM_INIT_FILE = "C:/Users/jance/Documents/Github/RiscV-SoC/showcase_programs/machine_code/large_game_of_life.hex",
+    parameter int unsigned INSTRUCTION_BYTES = 8192,
     parameter bit REQUIRE_PROGRAM_INIT = 1'b1,
     parameter bit ENABLE_DDR_CALIBRATION_ILA = 1'b1
 ) (
@@ -148,7 +149,8 @@ module top #(
 
     // CPU DDR ports are already in ui_clk after the bridge inside cpu.sv.
     cpu #(
-        .INIT_FILE(PROGRAM_INIT_FILE)
+        .INIT_FILE(PROGRAM_INIT_FILE),
+        .INSTRUCTION_BYTES(INSTRUCTION_BYTES)
     ) cpu (
         .clk(cpu_clk),
         .reset(reset_pipe[1]),

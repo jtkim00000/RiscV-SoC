@@ -6,6 +6,8 @@ param(
 $ErrorActionPreference = 'Stop'
 if ($Name -ieq 'startup') { throw 'startup is reserved for the hand-written boot assembly.' }
 $repo = Split-Path $PSScriptRoot -Parent
+# Keep in sync with linker.ld and top.sv/cpu.sv INSTRUCTION_BYTES.
+$romBytes = 8192
 
 # This is the CPU RTL's implemented encoding set, narrower than full RV32IM.
 # Checking the linked binary also catches inline assembly and runtime additions.
@@ -81,8 +83,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Disassembly failed.' }
 & $objcopy -O binary --only-section=.text $elfFile $binaryFile
 if ($LASTEXITCODE -ne 0) { throw 'Binary extraction failed.' }
 [byte[]]$bytes = [System.IO.File]::ReadAllBytes($binaryFile)
-if ($bytes.Length -eq 0 -or $bytes.Length -gt 2048 -or ($bytes.Length % 4) -ne 0) {
-    throw "Invalid instruction image size: $($bytes.Length) bytes; ROM limit is 2048."
+if ($bytes.Length -eq 0 -or $bytes.Length -gt $romBytes -or ($bytes.Length % 4) -ne 0) {
+    throw "Invalid instruction image size: $($bytes.Length) bytes; ROM limit is $romBytes."
 }
 for ($offset = 0; $offset -lt $bytes.Length; $offset += 4) {
     $word = [long][System.BitConverter]::ToUInt32($bytes,$offset)
@@ -95,7 +97,7 @@ $hexLines = @("// Generated from c/$Name.c; linked RV32IM code, little-endian by
 for ($offset = 0; $offset -lt $bytes.Length; $offset += 4) {
     $hexLines += (($bytes[$offset..($offset+3)] | ForEach-Object { $_.ToString('x2') }) -join ' ')
 }
-if ($bytes.Length -lt 2048) { $hexLines += @('@000007ff','00') }
+if ($bytes.Length -lt $romBytes) { $hexLines += @(('@{0:x8}' -f ($romBytes - 1)),'00') }
 [System.IO.File]::WriteAllText($hexFile, ($hexLines -join "`n") + "`n", [System.Text.Encoding]::ASCII)
 & $sizeTool $elfFile
 Write-Output "PASS: $($bytes.Length / 4) instructions validated against the CPU encoding whitelist."

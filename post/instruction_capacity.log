@@ -1,0 +1,34 @@
+#-----------------------------------------------------------
+# xsim v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Fri Jan  1 11:04:23 2027
+# Process ID         : 31588
+# Current directory  : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/instruction_capacity_run
+# Command line       : xsim.exe -log simulate.log -mode tcl -source {xsim.dir/instruction_capacity/xsim_script.tcl}
+# Log file           : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/instruction_capacity_run/simulate.log
+# Journal file       : C:/Users/jance/Documents/Codex/2026-10-14/this-x20/work/instruction_capacity_run\xsim.jou
+# Running On         : Jesse-Loq
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen 7 7435HS                             
+# CPU Frequency      : 3094 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16849 MB
+# Swap memory        : 17610 MB
+# Total Virtual      : 34459 MB
+# Available Virtual  : 3833 MB
+#-----------------------------------------------------------
+source xsim.dir/instruction_capacity/xsim_script.tcl
+# xsim {instruction_capacity} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS: distinct instruction words above 2 KiB/4 KiB and at the end of 8 KiB; NOP padding intact
+PASS: unaligned bank carry crosses the old 2 KiB boundary; wrapping occurs only at 8 KiB
+PASS: general SRAM retains its original 2 KiB default
+PASS: CPU executes jumps through 0x800 and 0x1000 to 0x1ff8/0x1ffc, x1=7
+$finish called at time : 1060 ns : File "C:/Users/jance/Documents/Github/RiscV-SoC/tb/programs/instruction_capacity.sv" Line 69
+exit
+INFO: [Common 17-206] Exiting xsim at Fri Jan  1 11:04:25 2027...

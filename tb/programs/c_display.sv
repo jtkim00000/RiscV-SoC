@@ -3,6 +3,7 @@ module CDisplay;
     bit clk=0, reset_btn=1;
     always #5 clk=~clk;
     top #(
+        .VIDEO_NX(64), .VIDEO_NY(48),
         .PROGRAM_INIT_FILE("C:/Users/jance/Documents/Github/RiscV-SoC/showcase_programs/machine_code/display_gradient.hex"),
         .ENABLE_DDR_CALIBRATION_ILA(1'b0)
     ) dut (.clk(clk), .reset_btn(reset_btn), .sys_clk_p(clk), .sys_clk_n(~clk));

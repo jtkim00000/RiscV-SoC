@@ -4,12 +4,22 @@ module sram #(
     parameter string INIT_FILE2 = "",
     parameter string INIT_FILE3 = "",
     // Optional complete little-endian byte image; takes priority over bank files.
-    parameter string INIT_FILE = ""
+    parameter string INIT_FILE = "",
+    // Retain the original 2 KiB default for general SRAM users/testbenches.
+    parameter int unsigned SIZE_BYTES = 2048
 ) (
     sram_if.DUT sramif
 );
 
-    logic [8:0] bank_addr [0:3];
+    localparam int unsigned BANK_DEPTH = SIZE_BYTES / 4;
+    localparam int unsigned BANK_ADDR_WIDTH = (BANK_DEPTH > 1) ? $clog2(BANK_DEPTH) : 1;
+
+    initial begin
+        if (SIZE_BYTES < 8 || (SIZE_BYTES & (SIZE_BYTES - 1)) != 0)
+            $fatal(1, "SRAM SIZE_BYTES must be a power of two and at least 8");
+    end
+
+    logic [BANK_ADDR_WIDTH-1:0] bank_addr [0:3];
     logic [3:0] bank_write_enable;
     logic [7:0] bank_write_data [0:3];
     logic [7:0] bank_read_data  [0:3];
@@ -22,7 +32,7 @@ module sram #(
                         INIT_FILE3;
 
         byte_ram #(
-            .DEPTH     (512),
+            .DEPTH     (BANK_DEPTH),
             .INIT_FILE (INIT_FILE != "" ? INIT_FILE : BANK_FILE),
             .INIT_BANK (INIT_FILE != "" ? bank : -1)
         ) ram (
@@ -38,10 +48,11 @@ module sram #(
 
     always_comb begin : route_addresses
         for (int bank = 0; bank < 4; bank++) begin
-            bank_addr[bank] = sramif.addr[10:2];
+            // Truncation wraps only at this instance's configured capacity.
+            bank_addr[bank] = BANK_ADDR_WIDTH'(sramif.addr >> 2);
 
             if (bank < int'(sramif.addr[1:0]))
-                bank_addr[bank] = bank_addr[bank] + 9'd1;
+                bank_addr[bank] = bank_addr[bank] + 1'b1;
         end
     end
 

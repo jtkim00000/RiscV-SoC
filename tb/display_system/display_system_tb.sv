@@ -2,7 +2,7 @@
 module display_system_tb;
     bit clk=0,reset_btn=1;
     always #5 clk=~clk;
-    top #(.PROGRAM_INIT_FILE(""), .REQUIRE_PROGRAM_INIT(1'b0), .ENABLE_DDR_CALIBRATION_ILA(1'b0)) dut(.clk(clk),.reset_btn(reset_btn),.sys_clk_p(clk),.sys_clk_n(~clk));
+    top #(.VIDEO_NX(64), .VIDEO_NY(48), .PROGRAM_INIT_FILE(""), .REQUIRE_PROGRAM_INIT(1'b0), .ENABLE_DDR_CALIBRATION_ILA(1'b0)) dut(.clk(clk),.reset_btn(reset_btn),.sys_clk_p(clk),.sys_clk_n(~clk));
     function automatic logic [31:0] instruction(int word_addr);
         case(word_addr)
             0: return 32'h000080b7;
@@ -18,7 +18,7 @@ module display_system_tb;
     for(genvar bank=0;bank<4;bank++) begin : init_program
         initial begin
             logic [31:0] word_data;
-            for(int w=0;w<512;w++) begin
+            for(int w=0;w<$size(dut.cpu.instruction_memory.g_bank[bank].ram.memory);w++) begin
                 word_data=instruction(w);
                 dut.cpu.instruction_memory.g_bank[bank].ram.memory[w]=word_data[bank*8+:8];
             end

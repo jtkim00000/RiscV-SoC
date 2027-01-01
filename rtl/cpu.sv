@@ -3,7 +3,8 @@ module cpu #(
     parameter string INIT_FILE1 = "",
     parameter string INIT_FILE2 = "",
     parameter string INIT_FILE3 = "",
-    parameter string INIT_FILE = ""
+    parameter string INIT_FILE = "",
+    parameter int unsigned INSTRUCTION_BYTES = 8192
 ) (
     input bit clk,
     input bit reset,
@@ -189,7 +190,8 @@ module cpu #(
         .INIT_FILE1(INIT_FILE1),
         .INIT_FILE2(INIT_FILE2),
         .INIT_FILE3(INIT_FILE3),
-        .INIT_FILE(INIT_FILE)
+        .INIT_FILE(INIT_FILE),
+        .SIZE_BYTES(INSTRUCTION_BYTES)
     ) instruction_memory (instruction_memory_if.DUT);
 
     mux instr_mux (instr_mux_if.DUT);

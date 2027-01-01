@@ -3,7 +3,7 @@ ENTRY(_start)
 
 MEMORY
 {
-    INSTR (rx) : ORIGIN = 0x00000000, LENGTH = 2048
+    INSTR (rx) : ORIGIN = 0x00000000, LENGTH = 8192
     DATA  (rw) : ORIGIN = 0x00008000, LENGTH = 32768
 }
 
@@ -40,6 +40,6 @@ SECTIONS
     ASSERT(SIZEOF(.unsupported_data) == 0,
            "Initialized globals/constant tables are not supported by the current separate ROM/DDR boot flow")
     ASSERT(__bss_end <= __stack_limit, "Globals overlap the reserved 4 KiB stack")
-    ASSERT(__text_end <= ORIGIN(INSTR) + LENGTH(INSTR), "Program exceeds the 2048-byte instruction ROM")
+    ASSERT(__text_end <= ORIGIN(INSTR) + LENGTH(INSTR), "Program exceeds the 8192-byte instruction ROM")
     /DISCARD/ : { *(.comment) *(.note*) *(.eh_frame*) }
 }
